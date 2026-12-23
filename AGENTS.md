@@ -18,6 +18,8 @@ Maintain the public personal profile and portfolio of Dheerasri Belagodu Venkate
 - Retain the existing phenoregions reproduction results, all 180 configurations, TOPSIS archive, original-study credit, research team authorship and Taibai replication. Respect the distinction between an academic project and a peer-reviewed publication. Preserve exploratory-method and data limitations.
 - Only publish material the owner has authorized for public release; do not expose private reports, personal records, confidential data or credentials. Verify licensing and credit for third-party figures, and use real submitted materials rather than substitutes for project artifacts.
 - Keep detailed content in project pages, with useful tables and interaction where appropriate; avoid needless complexity or huge eager image downloads.
+- Include a single representative hero visual, not a collage, on each populated project page. Keep multiple views in the body or a gallery.
+- Include a prominent Project materials section with direct, verified links to the owner’s public source artifacts (reports, drawings, repositories, datasets, or original presentation files as applicable). Clearly distinguish public source documents from curated previews and from third-party references. If the original is private, link only a public-authorized version or a clearly labelled public archive, and never invent a source link. Apply this to all future projects.
 
 ## Workflow
 1. Inspect the latest repository state and relevant files; do not overwrite unrelated work.
