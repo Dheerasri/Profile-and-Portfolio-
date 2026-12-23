@@ -21,6 +21,8 @@ Maintain the public personal profile and portfolio of Dheerasri Belagodu Venkate
 - Include a single representative hero visual, not a collage, on each populated project page. Keep multiple views in the body or a gallery.
 - Include a prominent Project materials section with direct, verified links to the owner’s public source artifacts (reports, drawings, repositories, datasets, or original presentation files as applicable). Clearly distinguish public source documents from curated previews and from third-party references. If the original is private, link only a public-authorized version or a clearly labelled public archive, and never invent a source link. Apply this to all future projects.
 
+- For unpublished work, retain copyright; provide public reading and download permission only, unless the owner explicitly authorizes a different license. Exclude private administrative/contact material, do not license third-party content, and obtain co-author consent before adding downloadable copies of jointly authored work. Label excerpts and selected sheets accurately. Do not edit the substantive academic content.
+
 ## Workflow
 1. Inspect the latest repository state and relevant files; do not overwrite unrelated work.
 2. Implement the requested change with minimal necessary modifications.
@@ -29,3 +31,4 @@ Maintain the public personal profile and portfolio of Dheerasri Belagodu Venkate
 5. Link the relevant public page and explain any uncertainties, limitations, or decisions made without explicit guidance.
 
 Treat the latest owner request and repository files as authoritative. This file contains durable project context, not permission to modify other repositories or publish undisclosed material.
+
