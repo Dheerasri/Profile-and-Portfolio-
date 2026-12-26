@@ -2,101 +2,88 @@
 const q=(s,r=document)=>r.querySelector(s),qa=(s,r=document)=>[...r.querySelectorAll(s)];
 function setupPracticeLinks(){qa('[data-practice-filter]').forEach(a=>a.addEventListener('click',()=>{q('[data-view="gallery"]')?.click();q('.filter[data-filter="'+a.dataset.practiceFilter+'"]')?.click()}));qa('[data-practice-view]').forEach(a=>a.addEventListener('click',()=>{q('.filter[data-filter="all"]')?.click();q('[data-view="'+a.dataset.practiceView+'"]')?.click()}));const archive=q('.nav-archive');if(!archive)return;function close(){archive.open=false}archive.addEventListener('click',e=>{if(e.target.closest('a'))close()});document.addEventListener('click',e=>{if(archive.open&&!archive.contains(e.target))close()});archive.addEventListener('keydown',e=>{if(e.key==='Escape'){close();q('summary',archive)?.focus()}});window.addEventListener('hashchange',close)}
 function setupLens(){
- const host=q('#spatial-lens');if(!host)return;
- const coordinate=q('#lens-coordinate'),metric=q('#lens-metric'),status=q('#lens-status'),reveal=q('.lens-reveal',host),cross=q('.lens-crosshair',host),scale=q('.lens-scale',host);
+ const host=q('#spatial-lens');if(!host)return;const canvas=q('canvas',host),ctx=canvas?.getContext('2d');if(!ctx)return;
+ const coordinate=q('#lens-coordinate'),metric=q('#lens-metric'),status=q('#lens-status'),scale=q('.lens-scale',host);
  const center=[77.59213,12.919],paper='#f2f3f6',ink='#171917',accent='#b83230';
- let base,lens,mode='urban',px=.5,py=.5,ready=false,demReady=false,raf=0,terrainGrid=null,demJob=0;
+ const world=40075016.68557849,span=1100/(world*Math.cos(center[1]*Math.PI/180));
+ const major=new Set(['motorway','trunk','primary','secondary','tertiary']),rail=new Set(['rail','transit']);
+ let w=0,h=0,mode='urban',px=.5,py=.5,frame=0,features=[],tilesLoaded=false,mapFailed=false,dem=null,demFailed=false,version=0,base,active,template=null,tileZoom=14;
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
- const width=()=>host.clientWidth,height=()=>host.clientHeight;
- const zoom=()=>15.3+Math.log2(Math.max(320,width())/500);
- const major=['motorway','trunk','primary','secondary','tertiary'],rail=['rail','transit'];
- const classes=arr=>['in',['get','class'],['literal',arr]];
- const fill=(id,layer,color,filter)=>({id,type:'fill',source:'osm','source-layer':layer,...(filter?{filter}:{}),paint:{'fill-color':color}});
- const line=(id,layer,color,w,filter,dash)=>({id,type:'line',source:'osm','source-layer':layer,...(filter?{filter}:{}),layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':color,'line-width':w,...(dash?{'line-dasharray':dash}:{})}});
- function style(active){
-  const layers=[{id:'paper',type:'background',paint:{'background-color':paper}},
-    fill('green','landcover',active?'#dae0d7':'#e5e8e4',classes(['grass','wood','forest','scrub'])),fill('parks','park',active?'#dce4d9':'#e3e7e1'),
-    fill('water','water','#b9ccd7'),line('waterway','waterway','#a5bbc9',1.2),
-    fill('buildings','building',active?'#a7a9ac':'#c6c8cc'),
-    line('minor','transportation',active?'#9b9fa6':'#bfc1c6',1.1,['all',['==',['geometry-type'],'LineString'],['!',['in',['get','class'],['literal',[...major,...rail]]]]]),
-    line('major','transportation',active?'#8a8e95':'#acafb5',2.45,['all',['==',['geometry-type'],'LineString'],classes(major)]),
-    line('rail','transportation',active?'#757980':'#a0a4ad',1.6,['all',['==',['geometry-type'],'LineString'],classes(rail)],[2,1.7])];
-  if(active){
-   layers.splice(1,0,{id:'terrain-shade',type:'hillshade',source:'dem',layout:{visibility:'none'},paint:{'hillshade-exaggeration':.65,'hillshade-shadow-color':'#976765','hillshade-highlight-color':'#ffffff','hillshade-accent-color':'#c9b0a7','hillshade-illumination-direction':315}});
-   layers.push({id:'contours',type:'line',source:'contours',layout:{visibility:'none','line-join':'round'},paint:{'line-color':['case',['==',['%',['get','elev'],10],0],accent,'#bd8e87'],'line-width':['case',['==',['%',['get','elev'],10],0],1.45,.85],'line-opacity':.88}});
-  }
-  return {version:8,sources:{osm:{type:'vector',url:'https://tiles.openfreemap.org/planet',attribution:'© OpenStreetMap contributors · OpenMapTiles · OpenFreeMap'},...(active?{dem:{type:'raster-dem',encoding:'terrarium',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],tileSize:256,maxzoom:15},contours:{type:'geojson',data:{type:'FeatureCollection',features:[]}}}:{})},layers};
+ function merc(lon,lat){const s=Math.sin(lat*Math.PI/180);return [(lon+180)/360,.5-Math.log((1+s)/(1-s))/(4*Math.PI)]}
+ function inverse(x,y){return [x*360-180,Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI]}
+ const origin=merc(...center);
+ const bounds=()=>[origin[0]-span/2,origin[1]-span*h/w/2,origin[0]+span/2,origin[1]+span*h/w/2];
+ function project(p){const b=bounds();return [(p[0]-b[0])/span*w,(p[1]-b[1])/span*w]}
+ function geo(x,y){const b=bounds();return [b[0]+x/w*span,b[1]+y/w*span]}
+ function reader(bytes){
+  let i=0;const len=bytes.length;
+  function v(){let n=0,f=1,c;do{if(i>=len)throw Error('Truncated vector tile');c=bytes[i++];n+=(c&127)*f;f*=128}while(c&128);return n}
+  function block(){const n=v(),end=i+n;if(end>len)throw Error('Bad vector tile field');const d=bytes.subarray(i,end);i=end;return d}
+  function skip(t){if(t===0)v();else if(t===1)i+=8;else if(t===2)block();else if(t===5)i+=4;else throw Error('Unsupported PBF field')}
+  return {v,block,skip,done:()=>i>=len};
  }
- function applyMode(){
-  if(!ready)return;
-  const terrain=mode==='terrain',urban=mode==='urban',net=mode==='network';
-  lens.setLayoutProperty('terrain-shade','visibility',terrain?'visible':'none');
-  lens.setLayoutProperty('contours','visibility',terrain?'visible':'none');
-  lens.setPaintProperty('buildings','fill-color',urban?accent:net?'#dedfe2':'#c7c9cc');
-  lens.setPaintProperty('buildings','fill-opacity',urban?.95:net?.57:.48);
-  lens.setPaintProperty('minor','line-color',net?'#a56965':urban?'#b8b9bc':'#b1b2b5');
-  lens.setPaintProperty('minor','line-width',net?1.55:1);
-  lens.setPaintProperty('major','line-color',net?accent:'#8b8d92');
-  lens.setPaintProperty('major','line-width',net?3.5:2.1);
-  lens.setPaintProperty('rail','line-color',net?ink:'#8f949b');
-  lens.setPaintProperty('rail','line-width',net?2.75:1.55);
-  schedule();
+ const decoder=new TextDecoder();
+ function fields(data,fn){const r=reader(data);while(!r.done()){const tag=r.v(),id=Math.floor(tag/8),wire=tag%8;if(!fn(id,wire,r))r.skip(wire)}}
+ function packed(data){const r=reader(data),out=[];while(!r.done())out.push(r.v());return out}
+ function value(data){let val=null;fields(data,(id,t,r)=>{if(id===1&&t===2){val=decoder.decode(r.block());return true}if([4,5,6,7].includes(id)&&t===0){val=r.v();return true}return false});return val}
+ function zig(n){return n%2?-(n+1)/2:n/2}
+ function tileFeatures(bytes,tx,ty,z){
+  const out=[],n=2**z;
+  fields(bytes,(id,t,r)=>{
+   if(id!==3||t!==2)return false;const layer=r.block(),keys=[],values=[],raw=[];let name='',extent=4096;
+   fields(layer,(id,t,r)=>{if(id===1&&t===2){name=decoder.decode(r.block());return true}if(id===2&&t===2){raw.push(r.block());return true}if(id===3&&t===2){keys.push(decoder.decode(r.block()));return true}if(id===4&&t===2){values.push(value(r.block()));return true}if(id===5&&t===0){extent=r.v();return true}return false});
+   if(!['building','transportation','water','waterway','landcover','park'].includes(name))return true;
+   for(const data of raw){let tags=[],geom=[],type=0;fields(data,(id,t,r)=>{if(id===2&&t===2){tags=packed(r.block());return true}if(id===3&&t===0){type=r.v();return true}if(id===4&&t===2){geom=packed(r.block());return true}return false});if(type!==2&&type!==3)continue;
+    let cls='';for(let i=0;i<tags.length;i+=2)if(keys[tags[i]]==='class')cls=values[tags[i+1]]||'';
+    const paths=[];let x=0,y=0,path=null;for(let i=0;i<geom.length;){const v=geom[i++],cmd=v%8,count=Math.floor(v/8);if(cmd===1||cmd===2){for(let j=0;j<count;j++){if(i+1>=geom.length)break;x+=zig(geom[i++]);y+=zig(geom[i++]);if(cmd===1||!path){path=[];paths.push(path)}path.push([(tx+x/extent)/n,(ty+y/extent)/n])}}else if(cmd===7){if(path?.length)path.push(path[0])}else break}
+    if(paths.some(p=>p.length>1))out.push({layer:name,type,cls,paths});
+   }return true
+  });return out
  }
- function draw(){
-  raf=0;if(!width()||!height())return;
-  const x=px*width(),y=py*height(),radius=clamp(width()*.205,65,112);
-  reveal.style.clipPath='circle('+radius+'px at '+x+'px '+y+'px)';
-  cross.style.left=x+'px';cross.style.top=y+'px';cross.style.width=2*radius+'px';cross.style.height=2*radius+'px';
-  if(!base||!ready)return;
-  const p=base.unproject([x,y]);coordinate.textContent=p.lat.toFixed(4)+'°N · '+p.lng.toFixed(4)+'°E';
-  if(mode==='terrain'){
-   let value=null;
-   if(terrainGrid){const c=base.project(p),i=clamp(Math.round(c.x/width()*(terrainGrid.n-1)),0,terrainGrid.n-1),j=clamp(Math.round(c.y/height()*(terrainGrid.n-1)),0,terrainGrid.n-1);value=terrainGrid.z[j*terrainGrid.n+i]}
-   metric.textContent=Number.isFinite(value)?'≈ '+Math.round(value)+' m · DEM':demReady?'Elevation unavailable':'Loading elevation…';
-  } else metric.textContent=mode==='urban'?'Mapped building footprints':'Road hierarchy · rail';
+ const vectorCache=new Map(),elevCache=new Map();
+ async function source(){if(template)return;const res=await fetch('https://tiles.openfreemap.org/planet');if(!res.ok)throw Error('Map tile index unavailable');const j=await res.json();if(!Array.isArray(j.tiles)||!j.tiles.length)throw Error('Tile URL missing');template=j.tiles[0];tileZoom=Math.min(14,Number(j.maxzoom)||14)}
+ function vector(x,y,z){const k=z+'/'+x+'/'+y;if(vectorCache.has(k))return vectorCache.get(k);const url=template.replace('{z}',z).replace('{x}',x).replace('{y}',y).replace('{y}',y);const task=fetch(url).then(r=>{if(!r.ok)throw Error('Tile unavailable');return r.arrayBuffer()}).then(b=>tileFeatures(new Uint8Array(b),x,y,z));vectorCache.set(k,task);return task}
+ function extentTiles(z){const b=bounds(),n=2**z,result=[];for(let y=Math.floor(b[1]*n);y<=Math.floor(b[3]*n);y++)for(let x=Math.floor(b[0]*n);x<=Math.floor(b[2]*n);x++)result.push([x,y]);return result}
+ function elevTile(x,y){const key=x+'/'+y;if(elevCache.has(key))return elevCache.get(key);const task=new Promise((resolve,reject)=>{let im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{let c=document.createElement('canvas');c.width=c.height=256;let t=c.getContext('2d',{willReadFrequently:true});t.drawImage(im,0,0,256,256);resolve(t.getImageData(0,0,256,256).data)}catch(e){reject(e)}};im.onerror=reject;im.src='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/'+x+'/'+y+'.png'});elevCache.set(key,task);return task}
+ async function loadMap(v){try{await source();const data=await Promise.all(extentTiles(tileZoom).map(([x,y])=>vector(x,y,tileZoom)));if(v!==version)return;features=data.flat();if(!features.length)throw Error('Empty vector tiles');tilesLoaded=true;mapFailed=false;host.classList.add('lens-ready');updateStatus();renderLayers()}catch{if(v!==version)return;mapFailed=true;host.classList.add('lens-ready');updateStatus();renderLayers()}}
+ async function loadElevation(v){
+  const n=48;try{const keys=await Promise.all(extentTiles(15).map(async([x,y])=>[x+'/'+y,await elevTile(x,y)]));if(v!==version)return;const tileMap=new Map(keys),z=[];for(let j=0;j<n;j++)for(let i=0;i<n;i++){const p=geo(i/(n-1)*w,j/(n-1)*h),x=p[0]*32768*256,y=p[1]*32768*256,tx=Math.floor(x/256),ty=Math.floor(y/256),d=tileMap.get(tx+'/'+ty),k=(Math.floor(y)%256*256+Math.floor(x)%256)*4;z.push(d&&d[k+3]?d[k]*256+d[k+1]+d[k+2]/256-32768:NaN)}const valid=z.filter(Number.isFinite);if(!valid.length)throw Error('Empty DEM');dem={n,z,low:Math.min(...valid),high:Math.max(...valid)};demFailed=false;updateStatus();renderLayers()}catch{if(v!==version)return;demFailed=true;updateStatus();renderLayers()}
  }
- function schedule(){if(!raf)raf=requestAnimationFrame(draw)}
- const tileCache=new Map();
- function tileImage(x,y){
-  const key=x+'/'+y;if(tileCache.has(key))return tileCache.get(key);
-  const task=new Promise((resolve,reject)=>{const img=new Image();img.crossOrigin='anonymous';img.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=256;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,256,256);resolve(ctx.getImageData(0,0,256,256).data)}catch(e){reject(e)}};img.onerror=reject;img.src='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/'+x+'/'+y+'.png';});tileCache.set(key,task);return task;
+ function updateStatus(){
+  if(mapFailed&&mode!=='terrain'){status.textContent='Vector data unavailable; see linked neighbourhood map.';return}
+  if(mode==='terrain'){status.textContent=dem?'5 m contours · approximated from DEM':demFailed?'Elevation data unavailable.':'Elevation data loading…';return}
+  status.textContent=tilesLoaded?(mode==='urban'?'Mapped structures; coverage may be incomplete.':'Mapped transport lines; no inferred utilities.'):'Loading neighbourhood map…';
  }
- function mercator(p){const s=32768*256,t=Math.sin(p.lat*Math.PI/180);return [(p.lng+180)/360*s,(.5-Math.log((1+t)/(1-t))/(4*Math.PI))*s]}
- async function terrain(){
-  if(!base||!ready||!width()||!height())return;const generation=++demJob,n=45,points=[],pixels=[],keys=new Map();
-  demReady=false;terrainGrid=null;schedule();
-  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const p=base.unproject([width()*i/(n-1),height()*j/(n-1)]),[x,y]=mercator(p),tx=Math.floor(x/256),ty=Math.floor(y/256);points.push([p.lng,p.lat]);pixels.push([tx,ty,Math.floor(x)%256,Math.floor(y)%256]);let k=tx+'/'+ty;if(!keys.has(k))keys.set(k,tileImage(tx,ty))}
-  try{
-   const values=new Map(await Promise.all([...keys].map(async([k,v])=>[k,await v])));if(generation!==demJob)return;
-   const z=pixels.map(([tx,ty,x,y])=>{const d=values.get(tx+'/'+ty),i=(y*256+x)*4;return d[i+3]?d[i]*256+d[i+1]+d[i+2]/256-32768:NaN});
-   const valid=z.filter(Number.isFinite);if(!valid.length)throw Error('No elevations');
-   const low=Math.min(...valid),high=Math.max(...valid),features=[];
-   // Actual 5 m contour isolines from sampled Terrarium DEM. This is a generalised map, not a survey.
-   for(let level=Math.ceil(low/5)*5;level<=high;level+=5){
-    const lines=[];
-    for(let j=0;j<n-1;j++)for(let i=0;i<n-1;i++){const a=j*n+i,ids=[a,a+1,a+n+1,a+n],zs=ids.map(k=>z[k]);if(zs.some(v=>!Number.isFinite(v)))continue;let hits=[];for(let k=0;k<4;k++){const l=(k+1)%4,v=zs[k],w=zs[l];if((v<level)===(w<level)||v===w)continue;const t=(level-v)/(w-v),p=points[ids[k]],q=points[ids[l]];hits.push([p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])])}for(let k=0;k+1<hits.length;k+=2)lines.push([hits[k],hits[k+1]])}
-    if(lines.length)features.push({type:'Feature',properties:{elev:level},geometry:{type:'MultiLineString',coordinates:lines}});
-   }
-   lens.getSource('contours')?.setData({type:'FeatureCollection',features});terrainGrid={n,z};demReady=true;if(mode==='terrain')status.textContent='5 m contour intervals · approximate DEM';schedule();
-  }catch{if(generation!==demJob)return;demReady=true;if(mode==='terrain')status.textContent='Elevation sampling unavailable; hillshade may still render.';schedule()}
+ function path(c,f){c.beginPath();for(const line of f.paths){line.forEach((p,i)=>{const a=project(p);i?c.lineTo(...a):c.moveTo(...a)});if(f.type===3)c.closePath()}}
+ function fill(c,f,color){path(c,f);c.fillStyle=color;c.fill('evenodd')}
+ function stroke(c,f,color,width,dash=[]){path(c,f);c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.lineJoin='round';c.lineCap='round';c.stroke();c.setLineDash([])}
+ function terrain(c){
+  if(!dem)return;const {n,z,low,high}=dem,stepX=w/(n-1),stepY=h/(n-1),im=document.createElement('canvas');im.width=im.height=n;const t=im.getContext('2d'),d=t.createImageData(n,n);
+  for(let i=0;i<z.length;i++){let p=clamp((z[i]-low)/Math.max(high-low,1),0,1);if(!Number.isFinite(p))p=.5;const shade=i% n>0&&i>=n?clamp((z[i-n]-z[i-1])*.9,-12,12):0;d.data[i*4]=247-p*30+shade;d.data[i*4+1]=244-p*42+shade;d.data[i*4+2]=240-p*45+shade;d.data[i*4+3]=255}t.putImageData(d,0,0);c.drawImage(im,0,0,w,h);
+  for(let level=Math.ceil(low/5)*5;level<=high;level+=5){c.beginPath();for(let j=0;j<n-1;j++)for(let i=0;i<n-1;i++){const a=j*n+i,ids=[a,a+1,a+n+1,a+n],zs=ids.map(k=>z[k]);if(zs.some(v=>!Number.isFinite(v)))continue;const corners=[[i*stepX,j*stepY],[(i+1)*stepX,j*stepY],[(i+1)*stepX,(j+1)*stepY],[i*stepX,(j+1)*stepY]],hits=[];for(let k=0;k<4;k++){const l=(k+1)%4,v=zs[k],u=zs[l];if((v<level)===(u<level)||v===u)continue;const t=(level-v)/(u-v),a=corners[k],b=corners[l];hits.push([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])])}for(let k=0;k+1<hits.length;k+=2){c.moveTo(...hits[k]);c.lineTo(...hits[k+1])}}c.strokeStyle=level%10===0?'#ab4844':'#c38985';c.lineWidth=level%10===0?1.2:.7;c.stroke()}
  }
+ function layer(target,kind){
+  const c=target.getContext('2d'),dpr=target.width/w;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);c.fillStyle=paper;c.fillRect(0,0,w,h);
+  if(kind==='terrain')terrain(c);
+  const isUrban=kind==='urban',isNet=kind==='network',isTerrain=kind==='terrain';
+  for(const f of features)if(f.type===3&&(f.layer==='park'||f.layer==='landcover'&&['grass','wood','forest','scrub'].includes(f.cls)))fill(c,f,isTerrain?'#d9dcd0':'#dce4d9');
+  for(const f of features)if(f.type===3&&f.layer==='water')fill(c,f,'#b3c8d4');
+  for(const f of features)if(f.type===3&&f.layer==='building')fill(c,f,isUrban?accent:isNet?'#dbdde1':isTerrain?'#c3bdb9':'#bfc2c8');
+  for(const f of features)if(f.type===2&&f.layer==='waterway')stroke(c,f,'#a5bac6',1.25);
+  for(const f of features)if(f.type===2&&f.layer==='transportation'&&!major.has(f.cls)&&!rail.has(f.cls))stroke(c,f,isNet?'#ac7672':'#a6abb3',isNet?1.6:.8);
+  for(const f of features)if(f.type===2&&f.layer==='transportation'&&major.has(f.cls))stroke(c,f,isNet?accent:'#8b929b',isNet?3.5:1.75);
+  for(const f of features)if(f.type===2&&f.layer==='transportation'&&rail.has(f.cls))stroke(c,f,isNet?ink:'#969ca5',isNet?2.7:1.4,[4,3]);
+  if(mapFailed&&!dem){c.fillStyle='#777b84';c.font='12px monospace';c.textAlign='center';c.fillText('Map data unavailable',w/2,h/2)}
+ }
+ function renderLayers(){if(!w||!h)return;if(!tilesLoaded&&!mapFailed&&!dem)return;const dpr=Math.min(devicePixelRatio||1,2);base=document.createElement('canvas');active=document.createElement('canvas');for(const c of [base,active]){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}layer(base,'base');layer(active,mode);schedule()}
+ function draw(){frame=0;if(!w||!h)return;const dpr=canvas.width/w;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);ctx.fillStyle=paper;ctx.fillRect(0,0,w,h);if(base)ctx.drawImage(base,0,0,w,h);const x=px*w,y=py*h,r=clamp(w*.205,65,112);if(active){ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.clip();ctx.drawImage(active,0,0,w,h);ctx.restore()}ctx.strokeStyle=ink;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();ctx.strokeStyle=accent;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x-6,y);ctx.lineTo(x+6,y);ctx.moveTo(x,y-6);ctx.lineTo(x,y+6);ctx.stroke();const [lon,lat]=inverse(...geo(x,y));coordinate.textContent=lat.toFixed(4)+'°N · '+lon.toFixed(4)+'°E';if(mode==='terrain'){const value=dem?.z[Math.round(py*(dem.n-1))*dem.n+Math.round(px*(dem.n-1))];metric.textContent=Number.isFinite(value)?'≈ '+Math.round(value)+' m · DEM':demFailed?'Elevation unavailable':'Elevation loading…'}else metric.textContent=mode==='urban'?'Mapped building footprints':'Road hierarchy · rail'}
+ function schedule(){if(!frame)frame=requestAnimationFrame(draw)}
+ function resize(){const rect=host.getBoundingClientRect();const nw=rect.width,nh=rect.height;if(!nw||!nh||Math.abs(nw-w)<1&&Math.abs(nh-h)<1)return;w=nw;h=nh;let dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);scale.style.width=(w*200/1100)+'px';let v=++version;loadMap(v);loadElevation(v);renderLayers();schedule()}
  function move(e){const r=host.getBoundingClientRect();px=clamp((e.clientX-r.left)/r.width,.07,.93);py=clamp((e.clientY-r.top)/r.height,.07,.93);schedule()}
  host.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)move(e)});host.addEventListener('pointerdown',move);
  host.addEventListener('keydown',e=>{if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home'].includes(e.key))return;e.preventDefault();const step=e.shiftKey?.09:.03;if(e.key==='Home')px=py=.5;if(e.key==='ArrowLeft')px-=step;if(e.key==='ArrowRight')px+=step;if(e.key==='ArrowUp')py-=step;if(e.key==='ArrowDown')py+=step;px=clamp(px,.07,.93);py=clamp(py,.07,.93);schedule()});
- qa('[data-lens]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.lens;qa('[data-lens]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));status.textContent=mode==='terrain'?(terrainGrid?'5 m contour intervals · approximate DEM':'Terrain data loading…'):mode==='urban'?'Mapped structures; coverage may be incomplete.':'Mapped transport lines; no inferred utilities.';applyMode();schedule()}));
- function resize(){if(!base||!lens)return;const z=zoom();base.resize();lens.resize();base.jumpTo({center,zoom:z});lens.jumpTo({center,zoom:z});const a=base.project(center),b=base.project([center[0]+200/(111320*Math.cos(center[1]*Math.PI/180)),center[1]]);scale.style.width=Math.abs(b.x-a.x)+'px';schedule();terrain()}
- function failure(){status.textContent='Map service unavailable. Open the neighbourhood map using the source link below.';host.classList.add('lens-unavailable')}
- if(!window.maplibregl){failure();return}
- try{
-  const args={center,zoom:zoom(),interactive:false,attributionControl:false,renderWorldCopies:false,dragRotate:false,pitch:0,bearing:0,fadeDuration:0};
-  base=new maplibregl.Map({...args,container:q('.lens-base',host),style:style(false)});
-  lens=new maplibregl.Map({...args,container:q('.lens-active',host),style:style(true)});
-  let baseReady=false,lensReady=false;
-  const loaded=()=>{if(!baseReady||!lensReady||ready)return;ready=true;host.classList.remove('lens-unavailable');host.classList.add('lens-ready');status.textContent=mode==='terrain'?'Terrain data loading…':mode==='urban'?'Mapped structures; coverage may be incomplete.':'Mapped transport lines; no inferred utilities.';applyMode();resize();if(window.ResizeObserver)new ResizeObserver(resize).observe(host);else window.addEventListener('resize',resize)};
-  base.on('load',()=>{baseReady=true;loaded()});lens.on('load',()=>{lensReady=true;loaded()});
-  base.on('error',()=>{if(!ready)status.textContent='Map tiles are taking longer to load.'});lens.on('error',()=>{if(!ready)status.textContent='Map tiles are taking longer to load.'});
-  setTimeout(()=>{if(!ready)failure()},20000);
- }catch(e){failure()}
+ qa('[data-lens]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.lens;qa('[data-lens]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));updateStatus();renderLayers();schedule()}));
+ if(window.ResizeObserver)new ResizeObserver(resize).observe(host);else window.addEventListener('resize',resize);resize();
 }
 function init(){setupPracticeLinks();setupLens()}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
