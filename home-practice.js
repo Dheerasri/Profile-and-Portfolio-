@@ -4,10 +4,10 @@ function setupPracticeLinks(){qa('[data-practice-filter]').forEach(a=>a.addEvent
 function setupLens(){
  const host=q('#spatial-lens');if(!host)return;const canvas=q('canvas',host),ctx=canvas?.getContext('2d');if(!ctx)return;
  const demo=host.closest('.spatial-demo'),coordinate=q('#lens-coordinate',demo),metric=q('#lens-metric',demo),status=q('#lens-status',demo),scale=q('.lens-scale',host);
- const rural=host.dataset.context==='rural',lake=host.dataset.context==='lake',hydro=rural||lake,center=rural?[93.95955572,26.95606781]:lake?[77.68823,12.97532]:[77.59213,12.919],extent=rural?4000:lake?2400:1100,scaleMeters=hydro?500:200,paper='#f2f3f6',ink='#171917',accent='#b83230';
+ const rural=host.dataset.context==='rural',lake=host.dataset.context==='lake',harbour=host.dataset.context==='harbour',solar=host.dataset.context==='solar',hydro=rural||lake||harbour||solar,center=rural?[93.95955572,26.95606781]:lake?[77.68823,12.97532]:harbour?[74.69945,13.34758]:solar?[74.84343,12.86912]:[77.59213,12.919],extent=rural?4000:lake?2400:harbour?3000:solar?4000:1100,scaleMeters=hydro?500:200,paper='#f2f3f6',ink='#171917',accent='#b83230';
  const world=40075016.68557849,span=extent/(world*Math.cos(center[1]*Math.PI/180));
  const major=new Set(['motorway','trunk','primary','secondary','tertiary']),rail=new Set(['rail','transit']);
- let w=0,h=0,mode='urban',px=lake?.67:.5,py=.5,frame=0,features=[],tilesLoaded=false,mapFailed=false,dem=null,demFailed=false,version=0,base,active,template=null,tileZoom=14;
+ let w=0,h=0,mode='urban',px=lake?.67:harbour?.63:.5,py=.5,frame=0,features=[],tilesLoaded=false,mapFailed=false,dem=null,demFailed=false,version=0,base,active,template=null,tileZoom=14;
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
  function merc(lon,lat){const s=Math.sin(lat*Math.PI/180);return [(lon+180)/360,.5-Math.log((1+s)/(1-s))/(4*Math.PI)]}
  function inverse(x,y){return [x*360-180,Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI]}
@@ -52,7 +52,7 @@ function setupLens(){
  function updateStatus(){
   if(mapFailed&&mode!=='terrain'){status.textContent='Vector data unavailable; see linked map.';return}
   if(mode==='terrain'){status.textContent=dem?'5 m contours · approximated from DEM':demFailed?'Elevation data unavailable.':'Elevation data loading…';return}
-  status.textContent=tilesLoaded?(mode==='urban'?(rural?'Mapped buildings and residential land; coverage may be incomplete.':'Mapped structures; coverage may be incomplete.'):(hydro?'Mapped roads, paths and waterways; not a drainage or utility survey.':'Mapped transport lines; no inferred utilities.')):(rural?'Loading village map…':'Loading neighbourhood map…');
+  status.textContent=tilesLoaded?(mode==='urban'?(rural?'Mapped buildings and residential land; coverage may be incomplete.':solar?'Mapped building footprints; not verified PV installations.':'Mapped structures; coverage may be incomplete.'):(hydro?'Mapped roads, paths and waterways; not a drainage or utility survey.':'Mapped transport lines; no inferred utilities.')):(rural?'Loading village map…':'Loading neighbourhood map…');
  }
  function path(c,f){c.beginPath();for(const line of f.paths){line.forEach((p,i)=>{const a=project(p);i?c.lineTo(...a):c.moveTo(...a)});if(f.type===3)c.closePath()}}
  function fill(c,f,color){path(c,f);c.fillStyle=color;c.fill('evenodd')}
