@@ -4,10 +4,10 @@ function setupPracticeLinks(){qa('[data-practice-filter]').forEach(a=>a.addEvent
 function setupLens(){
  const host=q('#spatial-lens');if(!host)return;const canvas=q('canvas',host),ctx=canvas?.getContext('2d');if(!ctx)return;
  const demo=host.closest('.spatial-demo'),coordinate=q('#lens-coordinate',demo),metric=q('#lens-metric',demo),status=q('#lens-status',demo),scale=q('.lens-scale',host);
- const rural=host.dataset.context==='rural',center=rural?[93.95955572,26.95606781]:[77.59213,12.919],extent=rural?4000:1100,scaleMeters=rural?500:200,paper='#f2f3f6',ink='#171917',accent='#b83230';
+ const rural=host.dataset.context==='rural',lake=host.dataset.context==='lake',hydro=rural||lake,center=rural?[93.95955572,26.95606781]:lake?[77.68823,12.97532]:[77.59213,12.919],extent=rural?4000:lake?2400:1100,scaleMeters=hydro?500:200,paper='#f2f3f6',ink='#171917',accent='#b83230';
  const world=40075016.68557849,span=extent/(world*Math.cos(center[1]*Math.PI/180));
  const major=new Set(['motorway','trunk','primary','secondary','tertiary']),rail=new Set(['rail','transit']);
- let w=0,h=0,mode='urban',px=.5,py=.5,frame=0,features=[],tilesLoaded=false,mapFailed=false,dem=null,demFailed=false,version=0,base,active,template=null,tileZoom=14;
+ let w=0,h=0,mode='urban',px=lake?.67:.5,py=.5,frame=0,features=[],tilesLoaded=false,mapFailed=false,dem=null,demFailed=false,version=0,base,active,template=null,tileZoom=14;
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
  function merc(lon,lat){const s=Math.sin(lat*Math.PI/180);return [(lon+180)/360,.5-Math.log((1+s)/(1-s))/(4*Math.PI)]}
  function inverse(x,y){return [x*360-180,Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI]}
@@ -52,7 +52,7 @@ function setupLens(){
  function updateStatus(){
   if(mapFailed&&mode!=='terrain'){status.textContent='Vector data unavailable; see linked map.';return}
   if(mode==='terrain'){status.textContent=dem?'5 m contours · approximated from DEM':demFailed?'Elevation data unavailable.':'Elevation data loading…';return}
-  status.textContent=tilesLoaded?(mode==='urban'?(rural?'Mapped buildings and residential land; coverage may be incomplete.':'Mapped structures; coverage may be incomplete.'):(rural?'Mapped roads, paths and waterways; not a flood or utility map.':'Mapped transport lines; no inferred utilities.')):(rural?'Loading village map…':'Loading neighbourhood map…');
+  status.textContent=tilesLoaded?(mode==='urban'?(rural?'Mapped buildings and residential land; coverage may be incomplete.':'Mapped structures; coverage may be incomplete.'):(hydro?'Mapped roads, paths and waterways; not a drainage or utility survey.':'Mapped transport lines; no inferred utilities.')):(rural?'Loading village map…':'Loading neighbourhood map…');
  }
  function path(c,f){c.beginPath();for(const line of f.paths){line.forEach((p,i)=>{const a=project(p);i?c.lineTo(...a):c.moveTo(...a)});if(f.type===3)c.closePath()}}
  function fill(c,f,color){path(c,f);c.fillStyle=color;c.fill('evenodd')}
@@ -68,16 +68,16 @@ function setupLens(){
   const isUrban=kind==='urban',isNet=kind==='network',isTerrain=kind==='terrain';
   for(const f of features)if(f.type===3&&(f.layer==='park'||f.layer==='landcover'&&['grass','wood','forest','scrub'].includes(f.cls)))fill(c,f,isTerrain?'#d9dcd0':'#dce4d9');
   if(rural)for(const f of features)if(f.type===3&&['landuse','landcover'].includes(f.layer)){if(['residential','suburb','neighbourhood','village'].includes(f.cls))fill(c,f,isUrban?'#dca4a0':'#dedde0');else if(['farmland','farm','crop','orchard','grass','wetland','wood'].includes(f.cls))fill(c,f,'#dce4d9')}
-  for(const f of features)if(f.type===3&&f.layer==='water')fill(c,f,rural&&isNet?'#7095ae':'#b3c8d4');
+  for(const f of features)if(f.type===3&&f.layer==='water')fill(c,f,hydro&&isNet?'#7095ae':'#b3c8d4');
   for(const f of features)if(f.type===3&&f.layer==='building')fill(c,f,isUrban?accent:isNet?'#dbdde1':isTerrain?'#c3bdb9':'#bfc2c8');
-  for(const f of features)if(f.type===2&&f.layer==='waterway')stroke(c,f,rural&&isNet?'#537d99':'#a5bac6',rural&&isNet?2.3:1.25);
+  for(const f of features)if(f.type===2&&f.layer==='waterway')stroke(c,f,hydro&&isNet?'#537d99':'#a5bac6',hydro&&isNet?2.3:1.25);
   for(const f of features)if(f.type===2&&f.layer==='transportation'&&!major.has(f.cls)&&!rail.has(f.cls))stroke(c,f,isNet?'#ac7672':'#a6abb3',isNet?1.6:.8);
   for(const f of features)if(f.type===2&&f.layer==='transportation'&&major.has(f.cls))stroke(c,f,isNet?accent:'#8b929b',isNet?3.5:1.75);
   for(const f of features)if(f.type===2&&f.layer==='transportation'&&rail.has(f.cls))stroke(c,f,isNet?ink:'#969ca5',isNet?2.7:1.4,[4,3]);
   if(mapFailed&&!dem){c.fillStyle='#777b84';c.font='12px monospace';c.textAlign='center';c.fillText('Map data unavailable',w/2,h/2)}
  }
  function renderLayers(){if(!w||!h)return;if(!tilesLoaded&&!mapFailed&&!dem)return;const dpr=Math.min(devicePixelRatio||1,2);base=document.createElement('canvas');active=document.createElement('canvas');for(const c of [base,active]){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}layer(base,'base');layer(active,mode);schedule()}
- function draw(){frame=0;if(!w||!h)return;const dpr=canvas.width/w;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);ctx.fillStyle=paper;ctx.fillRect(0,0,w,h);if(base)ctx.drawImage(base,0,0,w,h);const x=px*w,y=py*h,r=clamp(w*.205,65,112);if(active){ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.clip();ctx.drawImage(active,0,0,w,h);ctx.restore()}ctx.strokeStyle=ink;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();ctx.strokeStyle=accent;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x-6,y);ctx.lineTo(x+6,y);ctx.moveTo(x,y-6);ctx.lineTo(x,y+6);ctx.stroke();const [lon,lat]=inverse(...geo(x,y));coordinate.textContent=lat.toFixed(4)+'°N · '+lon.toFixed(4)+'°E';if(mode==='terrain'){const value=dem?.z[Math.round(py*(dem.n-1))*dem.n+Math.round(px*(dem.n-1))];metric.textContent=Number.isFinite(value)?'≈ '+Math.round(value)+' m · DEM':demFailed?'Elevation unavailable':'Elevation loading…'}else metric.textContent=mode==='urban'?(rural?'Buildings · residential land':'Mapped building footprints'):(rural?'Roads · paths · waterways':'Road hierarchy · rail')}
+ function draw(){frame=0;if(!w||!h)return;const dpr=canvas.width/w;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);ctx.fillStyle=paper;ctx.fillRect(0,0,w,h);if(base)ctx.drawImage(base,0,0,w,h);const x=px*w,y=py*h,r=clamp(w*.205,65,112);if(active){ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.clip();ctx.drawImage(active,0,0,w,h);ctx.restore()}ctx.strokeStyle=ink;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();ctx.strokeStyle=accent;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x-6,y);ctx.lineTo(x+6,y);ctx.moveTo(x,y-6);ctx.lineTo(x,y+6);ctx.stroke();const [lon,lat]=inverse(...geo(x,y));coordinate.textContent=lat.toFixed(4)+'°N · '+lon.toFixed(4)+'°E';if(mode==='terrain'){const value=dem?.z[Math.round(py*(dem.n-1))*dem.n+Math.round(px*(dem.n-1))];metric.textContent=Number.isFinite(value)?'≈ '+Math.round(value)+' m · DEM':demFailed?'Elevation unavailable':'Elevation loading…'}else metric.textContent=mode==='urban'?(rural?'Buildings · residential land':'Mapped building footprints'):(hydro?'Roads · paths · waterways':'Road hierarchy · rail')}
  function schedule(){if(!frame)frame=requestAnimationFrame(draw)}
  function resize(){const rect=host.getBoundingClientRect();const nw=rect.width,nh=rect.height;if(!nw||!nh||Math.abs(nw-w)<1&&Math.abs(nh-h)<1)return;w=nw;h=nh;let dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);scale.style.width=(w*scaleMeters/extent)+'px';let v=++version;loadMap(v);loadElevation(v);renderLayers();schedule()}
  function move(e){const r=host.getBoundingClientRect();px=clamp((e.clientX-r.left)/r.width,.07,.93);py=clamp((e.clientY-r.top)/r.height,.07,.93);schedule()}
