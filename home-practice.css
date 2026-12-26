@@ -25,3 +25,17 @@
 @media(max-width:920px){.practice-hero{grid-template-columns:1fr;gap:38px;align-items:start}.practice-hero h1{font-size:clamp(48px,8vw,77px);max-width:770px}.spatial-demo{max-width:710px}.practice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.relationship-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.practice-hero{padding:44px 0 52px}.practice-hero h1{font-size:clamp(43px,10.5vw,60px)}.practice-hero .greeting{font-size:21px}.spatial-head h2{font-size:15px}.lens-metric{flex-basis:100%;margin-left:0;margin-top:4px}.practice-grid,.relationship-grid{grid-template-columns:1fr;gap:6px}.practice-grid article,.relationship-grid article{padding:16px 0 22px}.practice-kicker{margin-bottom:9px}.practice-grid h3{font-size:25px}.hero-actions{gap:12px 20px}.spatial-canvas{aspect-ratio:1.14}}
 @media(prefers-reduced-motion:reduce){.lens-controls button{transition:none}}
+
+/* Neighbourhood-scale cartographic lens; both map views stay aligned. */
+.spatial-head{align-items:flex-start}.spatial-head h2{max-width:60%;font-size:clamp(15px,1.35vw,19px)}.spatial-index{font-size:10px;line-height:1.55;text-align:right}
+#spatial-lens{position:absolute;inset:0;cursor:crosshair;outline-offset:-3px;touch-action:pan-y;overflow:hidden;background:#e8e9ed;}
+#spatial-lens:focus-visible{outline:2px solid var(--accent)}
+.lens-base,.lens-reveal,.lens-active{position:absolute;inset:0;pointer-events:none}
+.lens-reveal{clip-path:circle(20% at 50% 50%);z-index:2}
+.lens-crosshair{position:absolute;z-index:3;left:50%;top:50%;width:40%;aspect-ratio:1;border:1.5px solid var(--ink);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 0 1px #ffffff90}
+.lens-crosshair::before,.lens-crosshair::after{content:'';position:absolute;left:50%;top:50%;background:var(--accent);transform:translate(-50%,-50%)}.lens-crosshair::before{width:12px;height:1px}.lens-crosshair::after{height:12px;width:1px}
+.lens-north,.lens-scale{position:absolute;z-index:4;font:10px var(--mono);pointer-events:none;padding:4px 5px;background:#f2f3f6db;color:#171917}.lens-north{right:9px;top:10px}.lens-scale{bottom:9px;left:9px;border-bottom:1px solid #171917;text-align:center;min-width:30px}
+.lens-placeholder{position:absolute;inset:0;display:grid;place-items:center;z-index:5;font:12px var(--mono);color:var(--muted);background:#f2f3f6;}
+.lens-ready .lens-placeholder{display:none}.lens-unavailable .lens-placeholder{display:none}.lens-unavailable:not(.lens-ready)::after{position:absolute;inset:0;display:grid;place-items:center;z-index:5;background:#f2f3f6;content:'Neighbourhood map unavailable';font:12px var(--mono);color:var(--muted)}
+.lens-source{font:10px/1.5 var(--body);margin-top:5px;color:var(--muted)}.lens-source a{color:inherit;text-decoration:underline;text-underline-offset:2px}.lens-instruction{margin-bottom:0}.lens-metric{white-space:normal}
+@media(max-width:560px){.spatial-head{gap:7px}.spatial-head h2{font-size:14px}.spatial-index{font-size:9px}.lens-source{font-size:10px}}
