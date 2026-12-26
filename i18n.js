@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const base = new URL('.', document.currentScript.src);
-  const supported = ['en','nl'];
+  const supported = ['en','nl','kn'];
   const page = location.pathname.split('/').pop() || 'index.html';
   const prefKey = 'dbv-language-v1';
   const sessionKey = 'dbv-country-v1';
@@ -27,13 +27,26 @@
     [/^(.+) · Original Stage 1 group study, 2024\. Select a theme or open the sheet at full size\.$/u,m=>translate(m[1])+' · Oorspronkelijk groepsonderzoek fase 1, 2024. Selecteer een thema of open het blad op volledige grootte.'],
     [/^(.+) · Original FEP-SENSE advisory map\. Click to open full-size\.$/u,m=>translate(m[1])+' · Oorspronkelijke FEP-SENSE-advieskaart. Klik om op volledige grootte te openen.']
   ];
+  const rulesKN = [
+    [/^Class (\d+)$/u,m=>'ವರ್ಗ '+m[1]],
+    [/^Slide (\d+) \/ (\d+)$/u,m=>'ಸ್ಲೈಡ್ '+m[1]+' / '+m[2]],
+    [/^(\d+) regions$/u,m=>m[1]+' ಪ್ರದೇಶಗಳು'],
+    [/^(.+) partition with (\d+) regions$/u,m=>translate(m[1])+' ವಿಭಾಗ: '+m[2]+' ಪ್ರದೇಶಗಳು'],
+    [/^Open full-size (.+)$/u,m=>'ಪೂರ್ಣ ಗಾತ್ರದಲ್ಲಿ ತೆರೆಯಿರಿ: '+translate(m[1])],
+    [/^Open full image: (.+)$/u,m=>'ಪೂರ್ಣ ಚಿತ್ರ ತೆರೆಯಿರಿ: '+translate(m[1])],
+    [/^View photograph: (.+)$/u,m=>'ಛಾಯಾಚಿತ್ರ ವೀಕ್ಷಿಸಿ: '+translate(m[1])],
+    [/^(.+) vision — rendered from the original classified UTM raster\.$/u,m=>translate(m[1])+' ದೃಷ್ಟಿಕೋನ — ಮೂಲ ವರ್ಗೀಕೃತ UTM ರಾಸ್ಟರ್‌ನಿಂದ ರಚಿಸಲಾಗಿದೆ.'],
+    [/^(.+) classified suitability raster$/u,m=>translate(m[1])+' ವರ್ಗೀಕೃತ ಸೂಕ್ತತೆಯ ರಾಸ್ಟರ್'],
+    [/^(.+) · Original Stage 1 group study, 2024\. Select a theme or open the sheet at full size\.$/u,m=>translate(m[1])+' · 2024ರ ಮೂಲ ಹಂತ 1ರ ಗುಂಪು ಅಧ್ಯಯನ. ವಿಷಯ ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಹಾಳೆಯನ್ನು ಪೂರ್ಣ ಗಾತ್ರದಲ್ಲಿ ತೆರೆಯಿರಿ.'],
+    [/^(.+) · Original FEP-SENSE advisory map\. Click to open full-size\.$/u,m=>translate(m[1])+' · ಮೂಲ FEP-SENSE ಸಲಹಾ ನಕ್ಷೆ. ಪೂರ್ಣ ಗಾತ್ರದಲ್ಲಿ ತೆರೆಯಲು ಒತ್ತಿ.']
+  ];
   function translate(raw) {
     if(language==='en' || !raw || typeof raw!=='string') return raw;
     const k=normalize(raw);
     if(!k) return raw;
     let v=has(k)?dictionary[k]:undefined;
-    if(v===undefined&&language==='nl') {
-      for(const [re,f] of rulesNL) {const m=re.exec(k);if(m){v=f(m);break}}
+    if(v===undefined) {
+      for(const [re,f] of (language==='kn'?rulesKN:rulesNL)) {const m=re.exec(k);if(m){v=f(m);break}}
     }
     if(v===undefined&&k.includes(' · ')){
       const parts=k.split(' · '), translated=parts.map(x=>has(x)?dictionary[x]:x);
@@ -87,7 +100,7 @@
     box.className='locale-switch';
     box.setAttribute('data-original-language','');
     const select=document.createElement('select');selector=select;select.setAttribute('aria-label','Language / Taal / ಭಾಷೆ');
-    for(const [value,name] of [['en','EN · English'],['nl','NL · Nederlands']]){
+    for(const [value,name] of [['en','EN · English'],['nl','NL · Nederlands'],['kn','KN · ಕನ್ನಡ']]){
       const option=document.createElement('option');option.value=value;option.textContent=name;select.append(option);
     }
     box.append(select);nav.append(box);
@@ -98,11 +111,11 @@
   function updateNotice(){
     if(!notice)return;
     notice.replaceChildren();
-    const label=language==='nl'?'Taal: automatisch bepaald op landniveau via ':'Language: automatic country-level detection via ';
+    const label=language==='kn'?'ಭಾಷೆ: ದೇಶದ ಮಟ್ಟದ ಸ್ವಯಂಚಾಲಿತ ಪತ್ತೆಗಾಗಿ ':language==='nl'?'Taal: automatisch bepaald op landniveau via ':'Language: automatic country-level detection via ';
     notice.append(document.createTextNode(label));
     const a=document.createElement('a');a.href='https://country.is/';a.rel='noopener noreferrer';a.target='_blank';a.textContent='Country.is';notice.append(a);
-    notice.append(document.createTextNode(language==='nl'?'. Er wordt geen precieze locatie opgeslagen. ':'. No precise location is stored. '));
-    const reset=document.createElement('button');reset.type='button';reset.style.cssText='font:inherit;border:0;background:none;color:inherit;text-decoration:underline;padding:0';reset.textContent=language==='nl'?'Automatische taal herstellen':'Reset automatic language';
+    notice.append(document.createTextNode(language==='kn'?'. ನಿಖರವಾದ ಸ್ಥಳವನ್ನು ಸಂಗ್ರಹಿಸಲಾಗುವುದಿಲ್ಲ. ':language==='nl'?'. Er wordt geen precieze locatie opgeslagen. ':'. No precise location is stored. '));
+    const reset=document.createElement('button');reset.type='button';reset.style.cssText='font:inherit;border:0;background:none;color:inherit;text-decoration:underline;padding:0';reset.textContent=language==='kn'?'ಸ್ವಯಂಚಾಲಿತ ಭಾಷೆ ಮರುಸ್ಥಾಪಿಸಿ':language==='nl'?'Automatische taal herstellen':'Reset automatic language';
     reset.onclick=()=>{try{localStorage.removeItem(prefKey);sessionStorage.removeItem(sessionKey)}catch{};chooseAuto()};
     notice.append(reset);
   }
@@ -111,7 +124,7 @@
     if(!supported.includes(next))next='en';
     let d={};
     if(next!=='en'){
-      try{const response=await fetch(new URL('i18n-'+next+'.json',base),{cache:'default',credentials:'same-origin'});if(!response.ok)throw Error('translation');d=await response.json();}
+      try{const response=await fetch(new URL('i18n-'+next+'.json?v=2',base),{cache:'default',credentials:'same-origin'});if(!response.ok)throw Error('translation');d=await response.json();}
       catch{next='en';d={}}
     }
     if(id!==revision)return;

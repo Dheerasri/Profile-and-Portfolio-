@@ -7,3 +7,6 @@
 .locale-note a{text-decoration:underline}
 @media(min-width:850px){.nav:has(.locale-switch){gap:12px}.nav:has(.locale-switch) .links{gap:clamp(8px,1.3vw,20px)}}
 @media(max-width:849px){.locale-switch{order:0;margin-inline-start:auto}.nav:has(.locale-switch) .menu{order:1}.nav:has(.locale-switch) .links{order:4}}
+/* Native Kannada glyph fallback without changing the existing Latin treatment. */
+html[lang=kn] body,html[lang=kn] h1,html[lang=kn] h2,html[lang=kn] h3,html[lang=kn] h4,html[lang=kn] button,html[lang=kn] nav,html[lang=kn] .locale-note{font-family:"Noto Sans Kannada","Nirmala UI","Tunga",var(--body, sans-serif);line-height:1.55}
+.locale-switch select{font-family:var(--mono,monospace),"Noto Sans Kannada","Nirmala UI","Tunga",sans-serif;max-width:122px}
