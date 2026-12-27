@@ -1,0 +1,22 @@
+/* Shared theme tokens. Original drawings, photography and map content remain unaltered. */
+:root{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark;--paper:#171b20;--surface:#22282f;--ink:#edf0f3;--muted:#a9b2bd;--line:#3a424c;--accent:#f08d87}
+html[data-theme="dark"],html[data-theme="dark"] body,html[data-theme="dark"] header.bar,html[data-theme="dark"] .bar,html[data-theme="dark"] .nav,html[data-theme="dark"] .archive-nav{background:var(--paper);color:var(--ink)}
+.theme-switch{display:inline-grid;place-items:center;flex:none;order:3;align-self:center;width:34px;height:34px;border:1px solid var(--line,#d7dae0);border-radius:0;background:var(--paper,#f3f4f7);color:var(--ink,#171917);font:500 19px/1 system-ui,sans-serif;cursor:pointer;margin-inline-start:1px}
+.theme-switch:hover{border-color:var(--accent);color:var(--accent)}.theme-switch:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.theme-icon{display:inline-block;line-height:1;transform:translateY(-1px)}
+@media(max-width:849px){.theme-switch{order:0}.nav:has(.theme-switch){gap:8px}.nav:has(.theme-switch) .locale-switch{margin-inline-start:auto}}
+html[data-theme="dark"] .skip,html[data-theme="dark"] .case-map-controls button,html[data-theme="dark"] .repro-controls select,html[data-theme="dark"] .toba-tabs button,html[data-theme="dark"] .compare-control select,html[data-theme="dark"] select,html[data-theme="dark"] input[type=file]::file-selector-button,html[data-theme="dark"] input:not([type=checkbox]):not([type=range]):not([type=radio]),html[data-theme="dark"] textarea{background:var(--paper);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .repro-figure,html[data-theme="dark"] .thesis-figure,html[data-theme="dark"] .case-fig,html[data-theme="dark"] .case-map,html[data-theme="dark"] .compare-stage,html[data-theme="dark"] .project .hero-crop,html[data-theme="dark"] .hero-visual a,html[data-theme="dark"] .archive-preview,html[data-theme="dark"] .project img,html[data-theme="dark"] .detail .case-hero,html[data-theme="dark"] .thesis figure img,html[data-theme="dark"] .research-page figure img{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] .hero-visual img,html[data-theme="dark"] .project img.map-cover,html[data-theme="dark"] .project img.single-map{mix-blend-mode:normal;background:#f3f4f7}
+html[data-theme="dark"] .repro-figure figcaption,html[data-theme="dark"] .repro-context{color:var(--muted)}
+html[data-theme="dark"] .nav-archive .archive-menu,html[data-theme="dark"] .archive-menu,html[data-theme="dark"] .library-drop{background:var(--surface);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .lens-placeholder,html[data-theme="dark"] .lens-unavailable:not(.lens-ready)::after{background:var(--surface);color:var(--muted)}
+html[data-theme="dark"] .leaflet-container .leaflet-popup-content-wrapper,html[data-theme="dark"] .leaflet-container .leaflet-popup-tip,html[data-theme="dark"] .leaflet-container .leaflet-control-attribution,html[data-theme="dark"] .leaflet-container .leaflet-control-zoom a{background:var(--paper);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .library-primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+html[data-theme="dark"] .graph-stage{background-color:#1b222a;background-image:radial-gradient(#39444f .7px,transparent .7px)}
+html[data-theme="dark"] .graph-overlay{background:#171b20e8;color:var(--muted)}
+html[data-theme="dark"] .graph-tools button{background:var(--paper);color:var(--ink)}
+html[data-theme="dark"] .graph-tools button[aria-pressed=true]{color:var(--accent)}
+html[data-theme="dark"] .viewer-v2 button,html[data-theme="dark"] .photo-viewer .viewer-control{color:#fff}
+
+html[data-theme="dark"] .toba-bar-track,html[data-theme="dark"] .case-track{background:var(--line)}html[data-theme="dark"] .gallery img{background:var(--surface)}html[data-theme="dark"] .graph-dot{filter:brightness(1.35) saturate(.85)}

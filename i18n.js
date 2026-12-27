@@ -124,7 +124,7 @@
     if(!supported.includes(next))next='en';
     let d={};
     if(next!=='en'){
-      try{const response=await fetch(new URL('i18n-'+next+'.json?v=5',base),{cache:'default',credentials:'same-origin'});if(!response.ok)throw Error('translation');d=await response.json();}
+      try{const response=await fetch(new URL('i18n-'+next+'.json?v=6',base),{cache:'default',credentials:'same-origin'});if(!response.ok)throw Error('translation');d=await response.json();}
       catch{next='en';d={}}
     }
     if(id!==revision)return;
