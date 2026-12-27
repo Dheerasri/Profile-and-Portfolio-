@@ -1,7 +1,8 @@
 {
-  "version": 1,
+  "version": 2,
   "entries": [
     {
+      "id": "phenoregions",
       "type": "paper",
       "title": "Benchmarking methods for identifying phenological regions",
       "authors": "Lucas De Oto, Mahdi Khodadadzadeh, Emma Izquierdo-Verdiguier and Raul Zurita-Milla",
@@ -14,6 +15,775 @@
         "Reproducibility"
       ],
       "url": "https://doi.org/10.1016/j.geomat.2026.100113",
+      "origin": "supplied",
+      "read": true,
+      "readDate": ""
+    },
+    {
+      "id": "schito-power-lines",
+      "type": "paper",
+      "title": "Enhanced Multi Criteria Decision Analysis for Planning Power Transmission Lines",
+      "authors": "Joram Schito, Ulrike Wissen Hayek, Martin Raubal",
+      "year": 2018,
+      "venue": "GIScience 2018 · LIPIcs, Article 15",
+      "category": "GIS & remote sensing",
+      "keywords": [
+        "MCDA",
+        "Energy infrastructure",
+        "Spatial planning"
+      ],
+      "url": "https://doi.org/10.4230/LIPIcs.GISCIENCE.2018.15",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "yao-taibai",
+      "type": "paper",
+      "title": "Compilation of 1:50,000 vegetation type map with remote sensing images based on mountain altitudinal belts of Taibai Mountain in the North-South transitional zone of China",
+      "authors": "Yonghui Yao, Dongzhu Suonan, Junyao Zhang",
+      "year": 2020,
+      "venue": "Journal of Geographical Sciences, 30(2), 267–280",
+      "category": "GIS & remote sensing",
+      "keywords": [
+        "Vegetation classification",
+        "Remote sensing",
+        "Mount Taibai"
+      ],
+      "url": "https://doi.org/10.1007/s11442-020-1727-6",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "nust-reproducibility",
+      "type": "paper",
+      "title": "Reproducible research and GIScience: an evaluation using AGILE conference papers",
+      "authors": "Daniel Nüst, Carlos Granell, Barbara Hofer, Markus Konkol, Frank O. Ostermann, Rusne Sileryte, Valentina Cerutti",
+      "year": 2018,
+      "venue": "PeerJ, 6, e5072",
+      "category": "GIS & remote sensing",
+      "keywords": [
+        "Open science",
+        "Reproducibility",
+        "GIScience"
+      ],
+      "url": "https://doi.org/10.7717/peerj.5072",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "groenendijk-planning",
+      "type": "book",
+      "title": "Planning and Management Tools",
+      "authors": "E. M. C. Groenendijk, E. J. M. Dopheide",
+      "year": 2003,
+      "venue": "ITC Special Lecture Notes Series · ISBN 90-6164-219-1",
+      "category": "Urban planning & spatial systems",
+      "keywords": [
+        "Planning",
+        "Stakeholder analysis",
+        "Management tools"
+      ],
+      "url": "https://research.utwente.nl/en/publications/planning-and-management-tools/",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "itc-data-policy",
+      "type": "reference",
+      "title": "Research Data Management Policy – working rules and guidelines",
+      "authors": "Faculty of Geo-Information Science and Earth Observation (ITC), University of Twente",
+      "year": 2024,
+      "venue": "Faculty Board-approved policy · CC BY 4.0",
+      "category": "Science & technology",
+      "keywords": [
+        "Research data management",
+        "FAIR",
+        "Open science"
+      ],
+      "url": "https://www.itc.nl/research/way-of-working/documents/itc-researchdatamanagementpolicy-approved2024-v1.1.pdf",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "deoto-dans",
+      "type": "reference",
+      "title": "Benchmarking methods for identifying phenological regions – replication package",
+      "authors": "Lucas De Oto et al.",
+      "year": null,
+      "venue": "DANS Data Station for Physical and Technical Sciences · research dataset and code",
+      "category": "GIS & remote sensing",
+      "keywords": [
+        "Reproducibility",
+        "Phenoregions",
+        "Research data"
+      ],
+      "url": "https://doi.org/10.17026/PT/Y1ZQAZ",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "modis-vegetation",
+      "type": "reference",
+      "title": "MODIS/Terra Vegetation Indices 16-Day L3 Global 250m SIN Grid V061",
+      "authors": "NASA LP DAAC",
+      "year": null,
+      "venue": "MOD13Q1 · MODIS Collection 6.1",
+      "category": "GIS & remote sensing",
+      "keywords": [
+        "NDVI",
+        "EVI",
+        "Satellite data"
+      ],
+      "url": "https://doi.org/10.5067/MODIS/MOD13Q1.061",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "murphy-place-making",
+      "type": "paper",
+      "title": "Place-making to transform urban social–ecological systems: insights from the stewardship of urban lakes in Bangalore, India",
+      "authors": "Ailbhe Murphy, Johan P. Enqvist, Maria Tengö",
+      "year": 2019,
+      "venue": "Sustainability Science, 14, 607–623",
+      "category": "Urban planning & spatial systems",
+      "keywords": [
+        "Urban lakes",
+        "Bengaluru",
+        "Stewardship"
+      ],
+      "url": "https://doi.org/10.1007/s11625-019-00664-1",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "tolliver-green-bonds",
+      "type": "paper",
+      "title": "Green bonds for the Paris agreement and sustainable development goals",
+      "authors": "Clarence Tolliver, Alexander Ryota Keeley, Shunsuke Managi",
+      "year": 2019,
+      "venue": "Environmental Research Letters, 14, 064009",
+      "category": "Economics & finance",
+      "keywords": [
+        "Green bonds",
+        "Climate finance",
+        "Sustainable development"
+      ],
+      "url": "https://doi.org/10.1088/1748-9326/ab1118",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "enqvist-current",
+      "type": "paper",
+      "title": "Against the current: rewiring rigidity trap dynamics in urban water governance through civic engagement",
+      "authors": "Johan P. Enqvist, Maria Tengö, Wiebren J. Boonstra",
+      "year": 2016,
+      "venue": "Sustainability Science, 11, 919–933",
+      "category": "Urban planning & spatial systems",
+      "keywords": [
+        "Water governance",
+        "Bengaluru",
+        "Civic engagement"
+      ],
+      "url": "https://doi.org/10.1007/s11625-016-0377-1",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "gowda-conservation",
+      "type": "paper",
+      "title": "Conservation of tanks/lakes in the Bangalore metropolitan area",
+      "authors": "Krishne Gowda, M. V. Sridhara",
+      "year": 2007,
+      "venue": "Management of Environmental Quality, 18(2), 137–151",
+      "category": "Urban planning & spatial systems",
+      "keywords": [
+        "Bengaluru",
+        "Lake conservation"
+      ],
+      "url": "https://doi.org/10.1108/14777830710725812",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "nagendra-ostrom",
+      "type": "paper",
+      "title": "Applying the social-ecological system framework to the diagnosis of urban lake commons in Bangalore, India",
+      "authors": "Harini Nagendra, Elinor Ostrom",
+      "year": 2014,
+      "venue": "Ecology and Society, 19(2), 67",
+      "category": "Urban planning & spatial systems",
+      "keywords": [
+        "Commons",
+        "Urban lakes",
+        "Governance"
+      ],
+      "url": "https://doi.org/10.5751/ES-06582-190267",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "ghosh-water-stress",
+      "type": "paper",
+      "title": "Water Stress and Water Crisis in Large Cities of India",
+      "authors": "Priyanka Ghosh",
+      "year": 2021,
+      "venue": "Book chapter · Sustainable Climate Action and Water Management, 131–138",
+      "category": "Environment & climate",
+      "keywords": [
+        "Water scarcity",
+        "Indian cities"
+      ],
+      "url": "https://doi.org/10.1007/978-981-15-8237-0_11",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "ramachandra-wetlands",
+      "type": "paper",
+      "title": "Wetlands of Greater Bangalore, India: Automatic Delineation through Pattern Classifiers",
+      "authors": "T. V. Ramachandra, Uttam Kumar",
+      "year": 2008,
+      "venue": "Electronic Green Journal, Issue 26",
+      "category": "GIS & remote sensing",
+      "keywords": [
+        "Wetlands",
+        "Bengaluru",
+        "Remote sensing"
+      ],
+      "url": "https://wgbis.ces.iisc.ac.in/energy/water/paper/P25_1/index.htm",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "ramachandra-emissions",
+      "type": "paper",
+      "title": "Economic disparity and CO₂ emissions: The domestic energy sector in Greater Bangalore, India",
+      "authors": "T. V. Ramachandra, Vishnu Bajpai, Gouri Kulkarni, Bharath H. Aithal, Sun Sheng Han",
+      "year": 2017,
+      "venue": "Renewable and Sustainable Energy Reviews, 67, 1331–1344",
+      "category": "Environment & climate",
+      "keywords": [
+        "Energy",
+        "Emissions",
+        "Bengaluru"
+      ],
+      "url": "https://doi.org/10.1016/j.rser.2016.09.038",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "rajeshuni-rainwater",
+      "type": "paper",
+      "title": "New perspectives for rainwater conservation and water-sensitive urban design for the Bangalore metropolitan area",
+      "authors": "U. Rajeshuni, P. Dongare, V. A. Sheriff",
+      "year": 2017,
+      "venue": "WIT Transactions on Ecology and the Environment, 210, 701–711",
+      "category": "Urban planning & spatial systems",
+      "keywords": [
+        "Water-sensitive urban design",
+        "Rainwater",
+        "Bengaluru"
+      ],
+      "url": "https://doi.org/10.2495/SDP160591",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "malczewski-suitability",
+      "type": "paper",
+      "title": "GIS-based land-use suitability analysis: a critical overview",
+      "authors": "Jacek Malczewski",
+      "year": 2004,
+      "venue": "Progress in Planning, 62(1), 3–65",
+      "category": "GIS & remote sensing",
+      "keywords": [
+        "Land suitability",
+        "MCDA",
+        "Spatial planning"
+      ],
+      "url": "https://doi.org/10.1016/j.progress.2003.09.002",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "delapaix-deforestation",
+      "type": "paper",
+      "title": "Soil Degradation and Altered Flood Risk as a Consequence of Deforestation",
+      "authors": "M. J. de la Paix, Li Lanhai, C. Xi, S. Ahmed, A. Varenyam",
+      "year": 2013,
+      "venue": "Land Degradation & Development, 24(5), 478–485",
+      "category": "Environment & climate",
+      "keywords": [
+        "Deforestation",
+        "Soil degradation",
+        "Flood risk"
+      ],
+      "url": "https://doi.org/10.1002/ldr.1147",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "hijmans-diva-gis",
+      "type": "paper",
+      "title": "Computer tools for spatial analysis of plant genetic resources data: 1. DIVA-GIS",
+      "authors": "R. J. Hijmans, L. Guarino, M. Cruz, E. Rojas",
+      "year": 2001,
+      "venue": "Plant Genetic Resources Newsletter, 127, 15–19",
+      "category": "GIS & remote sensing",
+      "keywords": [
+        "Plant genetic resources",
+        "DIVA-GIS"
+      ],
+      "url": "https://diva-gis.org/docs/pgr127_15-19.pdf",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "ismail-climate-adaptation",
+      "type": "paper",
+      "title": "Climate Change Adaptation Knowledge Among Rice Farmers in Lake Toba Highland, Indonesia",
+      "authors": "Rizabuana Ismail, Erika Revida, Suwardi Lubis, Emmy Harso Kardhinata, Raras Sutatminingsih, Ria Manurung, Bisru Hafi, Rahma Hayati Harahap, Devi Sihotang",
+      "year": 2025,
+      "venue": "Sustainability, 17(13), 5715",
+      "category": "Environment & climate",
+      "keywords": [
+        "Agriculture",
+        "Lake Toba",
+        "Climate adaptation"
+      ],
+      "url": "https://doi.org/10.3390/su17135715",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "laborde-food-system",
+      "type": "reference",
+      "title": "Addressing Food System Transformation, Food Security, and Deforestation in Indonesia: Challenges and Opportunities",
+      "authors": "David Laborde, Elsa Olivetti, Valeria Piñeiro, Nelson Illescas",
+      "year": 2024,
+      "venue": "FAO / IFPRI · Research report",
+      "category": "Economics & finance",
+      "keywords": [
+        "Food security",
+        "Deforestation",
+        "Indonesia"
+      ],
+      "url": "https://doi.org/10.4060/cd1411en",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "lasminingrat-food-estate",
+      "type": "paper",
+      "title": "The Development of National Food Estate: The Indonesian Food Crisis Anticipation Strategy",
+      "authors": "L. Lasminingrat, E. Efriza",
+      "year": 2020,
+      "venue": "Jurnal Pertahanan dan Bela Negara, 10(3), 229–248",
+      "category": "Urban planning & spatial systems",
+      "keywords": [
+        "Food estate",
+        "Agricultural policy",
+        "Indonesia"
+      ],
+      "url": "https://doi.org/10.33172/jpbh.v10i3.1110",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "lindawati-land-conversion",
+      "type": "paper",
+      "title": "Land use conversion challenges and key impacting elements in North Sumatra",
+      "authors": "Lindawati, R. Harahap, M. Asaad, I. Zulfida",
+      "year": 2024,
+      "venue": "IOP Conference Series: Earth and Environmental Science, 1413, 012104",
+      "category": "Urban planning & spatial systems",
+      "keywords": [
+        "Land use",
+        "North Sumatra",
+        "Agriculture"
+      ],
+      "url": "https://doi.org/10.1088/1755-1315/1413/1/012104",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "minasny-peatlands",
+      "type": "paper",
+      "title": "Toba Highland Peatlands: Exploring a Unique Ecosystem and its Environmental Significance",
+      "authors": "Budiman Minasny, Tengku Sabrina, Erwin Nya Akoeb",
+      "year": 2023,
+      "venue": "Journal of Smart Agriculture and Environmental Technology, 1(3), 66–72",
+      "category": "Environment & climate",
+      "keywords": [
+        "Peatlands",
+        "Lake Toba",
+        "Carbon"
+      ],
+      "url": "https://doi.org/10.60105/josaet.2023.1.3.66-72",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "mutthaqin-food-strategy",
+      "type": "paper",
+      "title": "Food Commodity Development Strategy Towards Food Security in North Sumatra",
+      "authors": "Muhammad Satrya Mutthaqin, Yenni Samri Juliati Nasution, Fauzi Arif Lubis",
+      "year": 2024,
+      "venue": "Dinasti International Journal of Economics, Finance & Accounting, 5(3)",
+      "category": "Economics & finance",
+      "keywords": [
+        "Food security",
+        "North Sumatra",
+        "Policy"
+      ],
+      "url": "https://doi.org/10.38035/dijefa.v5i3.3012",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "rahmanta-forecast",
+      "type": "paper",
+      "title": "Forecast Analysis of Corn and Cassava Production in North Sumatra Province, Indonesia",
+      "authors": "Rahmanta, Siti Khadijah Hidayati Nasution, Edi Warsito",
+      "year": 2025,
+      "venue": "Asian Journal of Dairy and Food Research, 44 (special issue), 182–187",
+      "category": "Economics & finance",
+      "keywords": [
+        "Crop production",
+        "Forecasting",
+        "North Sumatra"
+      ],
+      "url": "https://doi.org/10.18805/ajdfr.DRF-573",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "sawir-governance",
+      "type": "paper",
+      "title": "Understanding the governance and accountability in food estate policies through challenges of public administration in food sector development",
+      "authors": "Muhammad Sawir, Muhammad Younus, Eliza Meiyani, R. Kosasi",
+      "year": 2026,
+      "venue": "Frontiers in Sustainable Food Systems, 10",
+      "category": "Urban planning & spatial systems",
+      "keywords": [
+        "Food estate",
+        "Public administration",
+        "Governance"
+      ],
+      "url": "https://doi.org/10.3389/fsufs.2026.1788073",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "syahputra-food-estate",
+      "type": "paper",
+      "title": "Food estate management strategy in Humbang Hasundutan Regency, North Sumatra Province",
+      "authors": "O. H. Syahputra, N. Anggraini, T. Irmansyah",
+      "year": 2024,
+      "venue": "IOP Conference Series: Earth and Environmental Science, 1302, 012103",
+      "category": "Urban planning & spatial systems",
+      "keywords": [
+        "Food estate",
+        "SWOT",
+        "North Sumatra"
+      ],
+      "url": "https://doi.org/10.1088/1755-1315/1302/1/012103",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "weil-brady-soils",
+      "type": "book",
+      "title": "The Nature and Properties of Soils (15th edition)",
+      "authors": "Ray R. Weil, Nyle C. Brady",
+      "year": 2017,
+      "venue": "Pearson · 15th edition",
+      "category": "Environment & climate",
+      "keywords": [
+        "Soil science",
+        "Agriculture",
+        "Ecology"
+      ],
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/Weil-Brady-Nature-and-Properties-of-S-15-15th-Edition/P200000000825?view=educator",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "wisnaeni-food-sovereignty",
+      "type": "paper",
+      "title": "National Food Security and Local Sovereignty: Legal-Ecological Critique of Indonesia's Food Estate Policy",
+      "authors": "Fifiana Wisnaeni, Ahmad Ainun Najib",
+      "year": 2025,
+      "venue": "Current Research in Nutrition and Food Science, 13(3)",
+      "category": "Urban planning & spatial systems",
+      "keywords": [
+        "Food estate",
+        "Local sovereignty",
+        "Indigenous land"
+      ],
+      "url": "https://doi.org/10.12944/CRNFSJ.13.3.22",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "supriyanto-food-estate",
+      "type": "reference",
+      "title": "Indonesia’s Food Estate in Context: Bridging Past, Present and Future for National Food Security",
+      "authors": "Rahmad Supriyanto, Asmara Maharani, Aditya Alta",
+      "year": 2025,
+      "venue": "Center for Indonesian Policy Studies · Policy Brief 29",
+      "category": "Urban planning & spatial systems",
+      "keywords": [
+        "Food security",
+        "Policy",
+        "Indonesia"
+      ],
+      "url": "https://www.jstor.org/stable/resrep71166",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "usda-food-estate",
+      "type": "reference",
+      "title": "If at First You Do Not Succeed – An Overview of Indonesia's Food Estate Project",
+      "authors": "USDA Foreign Agricultural Service",
+      "year": 2021,
+      "venue": "Global Agricultural Information Network · Public report",
+      "category": "Economics & finance",
+      "keywords": [
+        "Food estate",
+        "Food security",
+        "Indonesia"
+      ],
+      "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=If+at+First+You+Do+Not+Succeed+-+An+Overview+of+Indonesia%27s+Food+Estate+Project_Jakarta_Indonesia_05-02-2021",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "ariyani-flood-qgis",
+      "type": "paper",
+      "title": "Flood Hazard Maping Using QGIS Spatial Analysis in Bangko and Masjid Watershed at Riau, Indonesia",
+      "authors": "Dwi Ariyani, Anjani Kirana Balqis, Dehas Abdaa, Resti Nur Arini, Atri Prautama Dewi, Saniscara Phratama KT",
+      "year": 2023,
+      "venue": "Jurnal Pengelolaan Sumberdaya Alam dan Lingkungan, 13(3), 362–371",
+      "category": "GIS & remote sensing",
+      "keywords": [
+        "Flood hazard",
+        "GIS",
+        "Indonesia"
+      ],
+      "url": "https://journal.ipb.ac.id/jpsl/article/view/42664",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "nakamura-wetland-restoration",
+      "type": "paper",
+      "title": "River and Wetland Restoration: Lessons from Japan",
+      "authors": "Keigo Nakamura, Klement Tockner, Kunihiko Amano",
+      "year": 2006,
+      "venue": "BioScience, 56(5), 419–429",
+      "category": "Environment & climate",
+      "keywords": [
+        "Wetland restoration",
+        "River restoration",
+        "Japan"
+      ],
+      "url": "https://academic.oup.com/bioscience/article-abstract/56/5/419/234712",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "zevenbergen-flood-management",
+      "type": "paper",
+      "title": "Challenges in urban flood management: travelling across spatial and temporal scales",
+      "authors": "Chris Zevenbergen, W. Veerbeek, B. Gersonius, S. van Herk",
+      "year": 2008,
+      "venue": "Journal of Flood Risk Management, 1, 81–88",
+      "category": "Urban planning & spatial systems",
+      "keywords": [
+        "Flood management",
+        "Urban resilience"
+      ],
+      "url": "https://doi.org/10.1111/j.1753-318X.2008.00010.x",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "zhao-emergency-shelters",
+      "type": "paper",
+      "title": "Planning Emergency Shelters for Urban Disaster Resilience: An Integrated Location-Allocation Modeling Approach",
+      "authors": "Laijun Zhao, Huiyong Li, Yan Sun, Rongbing Huang, Qingmi Hu, Jiajia Wang, Fei Gao",
+      "year": 2017,
+      "venue": "Sustainability, 9(11), 2098",
+      "category": "Urban planning & spatial systems",
+      "keywords": [
+        "Emergency shelters",
+        "Location-allocation",
+        "Disaster resilience"
+      ],
+      "url": "https://doi.org/10.3390/su9112098",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "hu-flood-modeling",
+      "type": "paper",
+      "title": "Flood Modeling in a Composite System Consisting of River Channels, Flood Storage Areas, Floodplain Areas, Polder Areas, and Flood-Control-Protected Areas",
+      "authors": "Yong Hu, Tianling Qin, Guoqiang Dong, Xiaofeng Chen, Hongwei Ruan, Qibing Zhang, Lei Wang, Minjie Wang",
+      "year": 2024,
+      "venue": "Water, 16(6), 825",
+      "category": "Environment & climate",
+      "keywords": [
+        "Flood modelling",
+        "Hydrodynamics"
+      ],
+      "url": "https://doi.org/10.3390/w16060825",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "ochoa-shelter-ml",
+      "type": "paper",
+      "title": "A Machine learning approach for rapid disaster response based on multi-modal data. The case of housing & shelter needs",
+      "authors": "Karla Saldana Ochoa, Tina Comes",
+      "year": 2021,
+      "venue": "arXiv preprint · 2108.00887",
+      "category": "GIS & remote sensing",
+      "keywords": [
+        "Disaster response",
+        "Machine learning",
+        "Shelter needs"
+      ],
+      "url": "https://arxiv.org/abs/2108.00887",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "la-resilient-communities",
+      "type": "paper",
+      "title": "The application of innovative ecosystems to build resilient communities in response to major public health events",
+      "authors": "Juan Juan La, Man Li, Xiaolu Liu",
+      "year": 2024,
+      "venue": "Frontiers in Public Health, 12, 1348718",
+      "category": "Society & culture",
+      "keywords": [
+        "Community resilience",
+        "Public health"
+      ],
+      "url": "https://doi.org/10.3389/fpubh.2024.1348718",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "dodgson-mca",
+      "type": "reference",
+      "title": "Multi-criteria analysis: a manual",
+      "authors": "John Dodgson, Michael Spackman, Alan Pearman, Lawrence Phillips",
+      "year": 2009,
+      "venue": "UK Department for Communities and Local Government · ISBN 9781409810230",
+      "category": "Urban planning & spatial systems",
+      "keywords": [
+        "MCDA",
+        "Decision support",
+        "Policy appraisal"
+      ],
+      "url": "https://www.gov.uk/government/publications/multi-criteria-analysis-manual-for-making-government-policy",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "wmo-flood-environment",
+      "type": "reference",
+      "title": "Environmental Aspects of Integrated Flood Management",
+      "authors": "World Meteorological Organization · Associated Programme on Flood Management",
+      "year": 2006,
+      "venue": "Flood Management Policy Series · WMO No. 1009",
+      "category": "Environment & climate",
+      "keywords": [
+        "Integrated flood management",
+        "River ecology"
+      ],
+      "url": "https://www.floodmanagement.info/environmental-aspects-of-integrated-flood-management/",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "eea-amphibious-housing",
+      "type": "reference",
+      "title": "Amphibious housing in Maasbommel, the Netherlands",
+      "authors": "European Environment Agency · Climate-ADAPT",
+      "year": null,
+      "venue": "Climate-ADAPT case study",
+      "category": "Architecture & design",
+      "keywords": [
+        "Amphibious architecture",
+        "Flood adaptation",
+        "Netherlands"
+      ],
+      "url": "https://climate-adapt.eea.europa.eu/en/metadata/case-studies/amphibious-housing-in-maasbommel-the-netherlands/",
+      "origin": "cited",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "mangalore-rooftop-solar",
+      "type": "paper",
+      "title": "Analysis of the Smart Grid Pilot Project in Mangalore's Implementation Barrier for Rooftop Solar PV Systems",
+      "authors": "C. Prasanna Kumar, Rebecca Angela Fernandes, Gangadhara, B. C. Premkumar Bujuvalli",
+      "year": 2022,
+      "venue": "International Journal of Electrical Engineering & Technology, 13(8), 15–23",
+      "category": "Urban planning & spatial systems",
+      "keywords": [
+        "Rooftop solar",
+        "Energy infrastructure",
+        "Mangaluru"
+      ],
+      "url": "https://iaeme.com/MasterAdmin/Journal_uploads/IJEET/VOLUME_13_ISSUE_8/IJEET_13_08_003.pdf",
+      "origin": "cited",
+      "read": false,
       "readDate": ""
     }
   ]
