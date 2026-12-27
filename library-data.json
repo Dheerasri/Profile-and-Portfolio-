@@ -785,6 +785,26 @@
       "origin": "cited",
       "read": false,
       "readDate": ""
+    },
+    {
+      "id": "goldberg-tropomi-no2",
+      "type": "paper",
+      "title": "TROPOMI NO₂ in the United States: A Detailed Look at the Annual Averages, Weekly Cycles, Effects of Temperature, and Correlation With Surface NO₂ Concentrations",
+      "authors": "Daniel L. Goldberg, Susan C. Anenberg, Gaige Hunter Kerr, Arash Mohegh, Zifeng Lu, David G. Streets",
+      "year": 2021,
+      "venue": "Earth’s Future, 9(4), e2020EF001665",
+      "category": "GIS & remote sensing",
+      "keywords": [
+        "TROPOMI",
+        "Nitrogen dioxide",
+        "Air pollution",
+        "Satellite observations",
+        "Atmospheric science"
+      ],
+      "url": "https://doi.org/10.1029/2020EF001665",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
     }
   ]
 }
