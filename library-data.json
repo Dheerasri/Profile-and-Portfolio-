@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "type": "paper",
+      "title": "Benchmarking methods for identifying phenological regions",
+      "authors": "Lucas De Oto, Mahdi Khodadadzadeh, Emma Izquierdo-Verdiguier and Raul Zurita-Milla",
+      "year": 2026,
+      "venue": "Geomatica, 78(1), Article 100113",
+      "category": "GIS & remote sensing",
+      "keywords": [
+        "Phenological regionalisation",
+        "Spatial analysis",
+        "Reproducibility"
+      ],
+      "url": "https://doi.org/10.1016/j.geomat.2026.100113",
+      "readDate": ""
+    }
+  ]
+}
