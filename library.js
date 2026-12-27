@@ -41,7 +41,7 @@ function record(r){
 function render(){
  if(!loaded)return;
  const query=clean($('library-search').value).toLowerCase().split(/\s+/).filter(Boolean);
- let rows=published.filter(r=>(type==='all'||r.type===type)&&(topic==='all'||r.category===topic)&&query.every(q=>[r.title,r.authors,r.category,r.venue,r.year,...r.keywords].join(' ').toLowerCase().includes(q)));
+ let rows=published.filter(r=>(type==='all'||r.type===type)&&(topic==='all'||r.category===topic)&&query.every(q=>[r.title,r.authors,r.category,[...$('topics').querySelectorAll('button')].find(x=>x.dataset.topic===r.category)?.firstElementChild?.textContent,r.venue,r.year,...r.keywords].join(' ').toLowerCase().includes(q)));
  const order=$('library-sort').value;rows.sort((a,b)=>order==='title'?collator.compare(a.title,b.title):order==='author'?collator.compare(a.authors||a.title,b.authors||b.title):order==='year'?(b.year||0)-(a.year||0)||collator.compare(a.title,b.title):collator.compare(b.readDate,a.readDate)||((b.year||0)-(a.year||0))||collator.compare(a.title,b.title));
  $('result-count').querySelector('strong').textContent=rows.length;
  const target=$('library-records');target.replaceChildren();
