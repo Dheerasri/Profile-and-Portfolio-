@@ -62,3 +62,7 @@ html[data-theme=dark] .leaflet-container a{color:var(--ink)}
   html{scroll-behavior:auto}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+/* Keep graph filter inputs independently reachable at WCAG 2.2 target size. */
+.graph-kind input[type=checkbox],.graph-check input[type=checkbox]{width:24px;height:24px;min-width:24px;min-height:24px;flex-shrink:0;}
+.graph-kind,.graph-check{min-height:24px;}

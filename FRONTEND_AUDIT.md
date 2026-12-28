@@ -51,3 +51,6 @@ The local browser executable was missing, so rendered mobile overflow, actual mo
 ## Domain and social preview
 
 Keep the deployed GitHub Pages URL until the owner actually purchases and configures a domain. A future dedicated branded 1200×630 JPEG can replace the existing representative artwork; no placeholder needs immediate filling. Link previews depend on each platform's caching and image format support, and were not tested on LinkedIn or X.
+
+## Browser review follow-up
+The initial hosted Chromium run completed 144 layout checks without overflow, runtime errors or missing image alt attributes. It identified a photo viewer keyboard conflict, an unnamed-role route map region and undersized desktop graph filters. The follow-up fixes avoid duplicate image viewers, give the map a labelled region role and increase graph checkbox target size to 24px. Browser tests are rerun before merging.
