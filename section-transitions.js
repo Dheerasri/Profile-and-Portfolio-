@@ -42,8 +42,8 @@
         // Play in normal document flow: the next row rises and brightens,
         // while the preceding row and heading keep scrolling normally.
         const animation=block.animate(
-          [{opacity:0.12,transform:'translateY(26px)'},{opacity:1,transform:'translateY(0px)'}],
-          {duration:620,easing:'cubic-bezier(0.2,0.65,0.3,1)'}
+          [{opacity:0.04,transform:'translateY(64px)'},{opacity:1,transform:'translateY(0px)'}],
+          {duration:1000,easing:'cubic-bezier(0.25,0.5,0.35,1)'}
         );
         animation.id='portfolio-section-reveal';
         active.set(block,animation);
