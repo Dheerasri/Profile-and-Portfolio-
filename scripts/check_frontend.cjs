@@ -90,10 +90,10 @@ const pages=fs.readdirSync(root).filter(x=>x.endsWith('.html')).sort(),urls=[...
      try{await motionPage.waitForFunction(sel=>window.__sectionReveals.some(r=>r.element===document.querySelector(sel)),selector,{timeout:3000});}
      catch{failures.push({test:'Content block reveal on scroll',width,selector});}
    }
-   const bad=await motionPage.evaluate(()=>window.__sectionReveals.some(r=>r.element.matches('section,h1,h2,.sectionhead,.filters,.view-controls')||r.frames[0].opacity!==0.12||r.options.duration!==620));
+   const bad=await motionPage.evaluate(()=>window.__sectionReveals.some(r=>r.element.matches('section,h1,h2,.sectionhead,.filters,.view-controls')||r.frames[0].opacity!==0.04||r.frames[0].transform!=='translateY(64px)'||r.options.duration!==1000));
    if(bad)failures.push({test:'Only content blocks receive the specified reveal',width});
    await motionPage.locator('#home .practice-intro').evaluate(e=>e.scrollIntoView({behavior:'instant',block:'start'}));
-   await motionPage.waitForTimeout(700);
+   await motionPage.waitForTimeout(1100);
    const count=await motionPage.evaluate(()=>window.__sectionReveals.filter(r=>r.element===document.querySelector('#home .practice-intro')).length);
    if(count!==1)failures.push({test:'Reveal runs only once',width,count});
    await motionPage.emulateMedia({reducedMotion:'reduce'});
