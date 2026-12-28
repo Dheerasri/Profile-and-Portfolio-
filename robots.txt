@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /Profile-and-Portfolio-/
+Sitemap: https://dheerasri.github.io/Profile-and-Portfolio-/sitemap.xml

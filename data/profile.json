@@ -1,0 +1,292 @@
+{
+  "name": "Dheerasri Belagodu Venkatesh",
+  "bio": {
+    "greeting": "Hey, I am Dheerasri.",
+    "headline": [
+      "Exploring space,",
+      "place and systems."
+    ],
+    "discipline": "Architecture · Spatial Engineering · Urban Systems",
+    "intro": "I’m an architect studying Spatial Engineering at the University of Twente. I work across design, research and geospatial analysis to understand how places function, change and respond to environmental and social challenges.",
+    "locations": [
+      "Bengaluru",
+      "Manipal",
+      "Enschede"
+    ],
+    "about": [
+      "My background lies in architecture and urban design, with an expanding practice in spatial engineering, GIS and remote sensing. I'm interested in the relationships between built environments, landscapes, data and the systems that shape them.",
+      "My emerging interests include climate risk, spatial finance and the future of cities."
+    ]
+  },
+  "skills": [
+    "Architecture & urban design",
+    "GIS & remote sensing",
+    "Urban and land systems",
+    "Spatial analytics",
+    "Climate risk",
+    "Climate finance"
+  ],
+  "practice": [
+    {
+      "area": "Design",
+      "title": "Architecture & urban design",
+      "description": "Site analysis, architectural development, masterplanning and spatial proposals across the building and city scales.",
+      "link": {
+        "label": "View design projects →",
+        "url": "#projects",
+        "data-practice-filter": "architecture"
+      }
+    },
+    {
+      "area": "Analysis",
+      "title": "Spatial intelligence",
+      "description": "GIS, remote sensing, satellite-derived indicators and spatial modelling to understand geographic patterns.",
+      "link": {
+        "label": "View spatial projects →",
+        "url": "#projects",
+        "data-practice-filter": "spatial"
+      }
+    },
+    {
+      "area": "Research",
+      "title": "Urban systems research",
+      "description": "Infrastructure, landscape ecology, stakeholder perspectives, suitability assessment and computational reproducibility.",
+      "link": {
+        "label": "View research projects →",
+        "url": "#projects",
+        "data-practice-filter": "research"
+      }
+    },
+    {
+      "area": "Communication",
+      "title": "Spatial communication",
+      "description": "Cartography, architectural representation, visualisation and interactive ways to communicate spatial findings.",
+      "link": {
+        "label": "Explore project atlas →",
+        "url": "#projects",
+        "data-practice-view": "map"
+      }
+    }
+  ],
+  "experience": [
+    {
+      "date": "2026 – present",
+      "title": "MSc Spatial Engineering",
+      "institution": "Faculty ITC, University of Twente · Enschede"
+    },
+    {
+      "date": "2025 – 2026",
+      "title": "Junior Architect",
+      "institution": "Tropic Responses · Bengaluru",
+      "url": "tropic-responses.html"
+    },
+    {
+      "date": "Semester VIII",
+      "title": "Architectural Intern",
+      "institution": "Ayan Sen Architects, Urban Designers & Planners · Kolkata",
+      "url": "ayan-sen-internship.html"
+    },
+    {
+      "date": "Summer internship",
+      "title": "Architectural Intern",
+      "institution": "Ostraca Architects · Bengaluru"
+    },
+    {
+      "date": "2020 – 2025",
+      "title": "Bachelor of Architecture",
+      "institution": "Manipal School of Architecture & Planning, MAHE"
+    }
+  ],
+  "education": [
+    {
+      "date": "2026–2028 (expected)",
+      "title": "MSc Spatial Engineering",
+      "notes": [
+        "Faculty ITC, University of Twente · Enschede"
+      ]
+    },
+    {
+      "date": "2020–2025",
+      "title": "Bachelor of Architecture",
+      "notes": [
+        "Manipal School of Architecture & Planning, MAHE"
+      ]
+    }
+  ],
+  "registration": {
+    "date": "2025 · India",
+    "title": "Council of Architecture (COA), India",
+    "notes": [
+      "Registration no. CA/2025/187893",
+      "Check current registration status through the official directory."
+    ],
+    "link": {
+      "label": "Verify registration",
+      "url": "https://coa.gov.in/search_arch2.php?lang=1&level=1&lid=289&linkid=&searCat=3",
+      "target": "_blank",
+      "rel": "noopener noreferrer"
+    }
+  },
+  "courses": [
+    {
+      "date": "Jul 2024",
+      "title": "Research Proposal: Initiating Research",
+      "notes": [
+        "University of California, Davis",
+        "Credential ID WZM3FBPFZPCT"
+      ],
+      "dateTime": "2024-07"
+    },
+    {
+      "date": "Nov 2022",
+      "title": "Smart Cities – Management of Smart Urban Infrastructures",
+      "notes": [
+        "École Polytechnique Fédérale de Lausanne (EPFL)",
+        "Credential ID 8X686PLZFZRL"
+      ],
+      "dateTime": "2022-11"
+    }
+  ],
+  "collaborators": [
+    {
+      "title": "University of Twente · Faculty ITC",
+      "description": "MSc Spatial Engineering · academic research and collaborative coursework",
+      "link": {
+        "label": "Education →",
+        "url": "#education"
+      }
+    },
+    {
+      "title": "MAHE · Manipal School of Architecture & Planning",
+      "description": "Bachelor of Architecture · studio, thesis and dissertation",
+      "link": {
+        "label": "Architecture projects →",
+        "url": "#projects",
+        "data-practice-filter": "architecture"
+      }
+    },
+    {
+      "title": "Tropic Responses",
+      "description": "Junior Architect · professional practice, Bengaluru",
+      "link": {
+        "label": "Selected work →",
+        "url": "tropic-responses.html"
+      }
+    },
+    {
+      "title": "Ayan Sen Architects, Urban Designers & Planners",
+      "description": "Architectural internship · Kolkata",
+      "link": {
+        "label": "Selected work →",
+        "url": "ayan-sen-internship.html"
+      }
+    },
+    {
+      "title": "Team Zaranyu · Pragya India",
+      "description": "Student team and project partner · Community Resilience Shelter, Solar Decathlon India finalist",
+      "link": {
+        "label": "Collaborative project →",
+        "url": "zaranyu.html"
+      }
+    },
+    {
+      "title": "Team GeoGrub",
+      "description": "Collaborative spatial engineering study · Lake Toba, North Sumatra",
+      "link": {
+        "label": "Collaborative research →",
+        "url": "lake-toba.html"
+      }
+    }
+  ],
+  "professionalWork": [
+    {
+      "image": {
+        "src": "assets/tropic/twin-haven-perspective.webp",
+        "alt": "Twin Haven residential elevation option, Tropic Responses"
+      },
+      "meta": "Junior architect · Bengaluru, India · 2025–2026",
+      "title": "Tropic Responses",
+      "url": "tropic-responses.html",
+      "description": "Selected professional work across recreational architecture, urban mixed-use development, residential facades, material exploration and interior design.",
+      "links": [
+        {
+          "label": "Selected professional work",
+          "url": "tropic-responses.html"
+        },
+        {
+          "label": "Firm website",
+          "url": "https://www.tropicresponses.in/",
+          "target": "_blank",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    },
+    {
+      "image": {
+        "src": "assets/internship/martin-burns.webp",
+        "alt": "Original Martin Burns’ Ground exterior visualisation, Ayan Sen Architects"
+      },
+      "meta": "Architectural internship · Kolkata, India · Semester VIII",
+      "title": "Ayan Sen Architects, Urban Designers & Planners",
+      "url": "ayan-sen-internship.html",
+      "description": "Selected experience across campus planning, design development, visualisation, residential documentation, terrain-responsive hospitality design and interiors.",
+      "links": [
+        {
+          "label": "Selected internship work",
+          "url": "ayan-sen-internship.html"
+        },
+        {
+          "label": "Firm website",
+          "url": "https://www.ayansenarchitects.com/home.php",
+          "target": "_blank",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    }
+  ],
+  "initiatives": [
+    {
+      "title": "Dravidian Peninsula",
+      "meta": "2026–ongoing · South India",
+      "description": "An independent initiative exploring the geography, history, cultures, landscapes and changing urban systems of South India through spatial storytelling, maps and audiovisual media.",
+      "links": [
+        {
+          "label": "YouTube →",
+          "url": "https://www.youtube.com/@Dravidianpeninsula",
+          "target": "_blank",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "label": "Instagram →",
+          "url": "https://www.instagram.com/dravidian_peninsula/",
+          "target": "_blank",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    }
+  ],
+  "socialLinks": [
+    {
+      "label": "dheerasri.0@gmail.com",
+      "url": "mailto:dheerasri.0@gmail.com"
+    },
+    {
+      "label": "GitHub profile",
+      "url": "https://github.com/Dheerasri",
+      "target": "_blank",
+      "rel": "noopener noreferrer"
+    },
+    {
+      "label": "LinkedIn profile",
+      "url": "https://www.linkedin.com/in/dheerasri-bv-a9a87a355",
+      "target": "_blank",
+      "rel": "noopener noreferrer"
+    }
+  ],
+  "courseSource": {
+    "label": "LinkedIn profile",
+    "url": "https://www.linkedin.com/in/dheerasri-bv-a9a87a355",
+    "target": "_blank",
+    "rel": "noopener noreferrer"
+  }
+}
