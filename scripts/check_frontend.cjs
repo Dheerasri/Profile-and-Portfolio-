@@ -68,36 +68,41 @@ const pages=fs.readdirSync(root).filter(x=>x.endsWith('.html')).sort(),urls=[...
   if(await page.locator('#photo-viewer').evaluate(e=>e.open)||!await photo.evaluate(e=>e===document.activeElement))failures.push({theme,test:'Photo dialog escape and focus restore'});
   await context.close();
  }
- // Test motion in a dedicated context; the main audit uses reduced motion.
- const animated=await browser.newContext({viewport:{width:1280,height:900},reducedMotion:'no-preference',locale:'en-US'});
- await animated.addInitScript(()=>{
-   localStorage.setItem('dbv-language-v1','en');
-   window.__sectionReveals=[];
-   const animate=Element.prototype.animate;
-   Element.prototype.animate=function(...args){
-     if(this.matches('#homepage > section'))window.__sectionReveals.push(this.id);
-     return animate.apply(this,args);
-   };
- });
- await animated.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
- const motionPage=await animated.newPage();
- await motionPage.goto(origin+'index.html',{waitUntil:'domcontentloaded'});
- // Scroll naturally into two sections without clicking or changing their layout.
- for(const id of ['home','approach']){
-   await motionPage.locator('#'+id).evaluate(e=>e.scrollIntoView({behavior:'instant',block:'start'}));
-   try{await motionPage.waitForFunction(id=>window.__sectionReveals.includes(id),id,{timeout:3000});}
-   catch{failures.push({test:'Section reveal on scroll',section:id});}
+ // Test the viewport reveal separately from the reduced-motion accessibility audit.
+ for(const width of [1280,375]){
+   const animated=await browser.newContext({viewport:{width,height:900},reducedMotion:'no-preference',locale:'en-US'});
+   await animated.addInitScript(()=>{
+     localStorage.setItem('dbv-language-v1','en');
+     window.__sectionReveals=[];
+     const animate=Element.prototype.animate;
+     Element.prototype.animate=function(...args){
+       const section=this.closest('#homepage > section');
+       if(section)window.__sectionReveals.push({section:section.id,element:this,frames:args[0],options:args[1]});
+       return animate.apply(this,args);
+     };
+   });
+   await animated.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
+   const motionPage=await animated.newPage();
+   await motionPage.goto(origin+'index.html',{waitUntil:'domcontentloaded'});
+   const selectors=['#home .practice-intro','#approach .practice-grid > :first-child','#project-list > :first-child','#project-list > :last-child'];
+   for(const selector of selectors){
+     await motionPage.locator(selector).evaluate(e=>e.scrollIntoView({behavior:'instant',block:'start'}));
+     try{await motionPage.waitForFunction(sel=>window.__sectionReveals.some(r=>r.element===document.querySelector(sel)),selector,{timeout:3000});}
+     catch{failures.push({test:'Content block reveal on scroll',width,selector});}
+   }
+   const bad=await motionPage.evaluate(()=>window.__sectionReveals.some(r=>r.element.matches('section,h1,h2,.sectionhead,.filters,.view-controls')||r.frames[0].opacity!==0.12||r.options.duration!==620));
+   if(bad)failures.push({test:'Only content blocks receive the specified reveal',width});
+   await motionPage.locator('#home .practice-intro').evaluate(e=>e.scrollIntoView({behavior:'instant',block:'start'}));
+   await motionPage.waitForTimeout(700);
+   const count=await motionPage.evaluate(()=>window.__sectionReveals.filter(r=>r.element===document.querySelector('#home .practice-intro')).length);
+   if(count!==1)failures.push({test:'Reveal runs only once',width,count});
+   await motionPage.emulateMedia({reducedMotion:'reduce'});
+   await motionPage.locator('#contact').evaluate(e=>e.scrollIntoView({behavior:'instant',block:'start'}));
+   await motionPage.waitForTimeout(700);
+   if(await motionPage.evaluate(()=>window.__sectionReveals.some(r=>r.section==='contact')))failures.push({test:'Reduced-motion change disables new reveals',width});
+   if(await motionPage.evaluate(()=>document.getAnimations().some(a=>a.id==='portfolio-section-reveal')))failures.push({test:'Reduced-motion change cancels motion',width});
+   await animated.close();
  }
- await motionPage.waitForTimeout(500);
- await motionPage.locator('#home').evaluate(e=>e.scrollIntoView({behavior:'instant',block:'start'}));
- await motionPage.waitForTimeout(500);
- const count=await motionPage.evaluate(()=>window.__sectionReveals.filter(x=>x==='home').length);
- if(count!==1)failures.push({test:'Reveal runs only once',count});
- await motionPage.emulateMedia({reducedMotion:'reduce'});
- await motionPage.locator('#contact').evaluate(e=>e.scrollIntoView({behavior:'instant',block:'start'}));
- await motionPage.waitForTimeout(400);
- if(await motionPage.evaluate(()=>window.__sectionReveals.includes('contact')))failures.push({test:'Reduced-motion change disables new reveals'});
- await animated.close();
  await browser.close();
  console.log(JSON.stringify({checks,failures,axeFindings},null,2));
  if(failures.length||axeFindings.length)process.exitCode=1;
