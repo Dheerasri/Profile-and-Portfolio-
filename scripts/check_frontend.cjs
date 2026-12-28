@@ -26,6 +26,14 @@ const pages=fs.readdirSync(root).filter(x=>x.endsWith('.html')).sort(),urls=[...
     checks++;
     if(status.scrollWidth>status.viewport+1||status.main!==1||status.missingAlt||errors.length)failures.push({theme,width,url,status,errors:[...errors]});
     if(url==='index.html'){
+      await page.locator('.koko-dog img').evaluate(e=>e.decode());
+      const welcome=await page.locator('#koko-welcome').evaluate(e=>{
+        const i=e.querySelector('img'),cue=e.querySelector('.koko-scroll').getBoundingClientRect(),box=e.getBoundingClientRect(),bubble=e.querySelector('.koko-thought').getBoundingClientRect();
+        return {height:box.height,vh:innerHeight,top:scrollY,cueInside:cue.bottom<=box.bottom+1,bubbleInside:bubble.left>=0&&bubble.right<=innerWidth+1,source:i.currentSrc,loaded:i.naturalWidth};
+      });
+      if(welcome.height<welcome.vh-1||welcome.top>1||!welcome.cueInside||!welcome.bubbleInside||!welcome.source.endsWith('koko-still.webp')||welcome.loaded!==352)failures.push({theme,width,url,test:'Welcome full-screen, responsive and reduced-motion image',welcome});
+      await page.locator('.koko-scroll').focus();await page.keyboard.press('Enter');await page.waitForTimeout(100);
+      if(!page.url().endsWith('#home')||await page.evaluate(()=>scrollY)<welcome.vh-150)failures.push({theme,width,url,test:'Keyboard scroll down to existing homepage'});
       for(const view of ['gallery','list']){
         await page.locator('[data-view="'+view+'"]').click();
         const cards=await page.locator('#project-list .project').evaluateAll(elements=>elements.map(card=>{
@@ -38,6 +46,7 @@ const pages=fs.readdirSync(root).filter(x=>x.endsWith('.html')).sort(),urls=[...
       }
       await page.locator('[data-view="gallery"]').click();
     }
+    if(url==='index.html#project/phenoregions'&&!await page.locator('#koko-welcome').isHidden())failures.push({theme,width,url,test:'Direct project skips welcome'});
     // Two extreme viewports in both themes for automated WCAG rules.
     if(width===320||width===1280){
       const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
