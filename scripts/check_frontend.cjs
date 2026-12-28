@@ -1,0 +1,52 @@
+/* Run against a full checkout: npm install --no-save --no-package-lock playwright @axe-core/playwright
+   npx playwright install chromium; python3 -m http.server 8765
+   node scripts/check_frontend.cjs */
+const {chromium}=require('playwright');
+const {AxeBuilder}=require('@axe-core/playwright');
+const fs=require('node:fs');const path=require('node:path');
+const root=path.resolve(__dirname,'..'),origin='http://127.0.0.1:8765/';
+const pages=fs.readdirSync(root).filter(x=>x.endsWith('.html')).sort(),urls=[...pages,'index.html#project/phenoregions'];
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ const failures=[],axeFindings=[];let checks=0;
+ for(const theme of ['light','dark']){
+  const context=await browser.newContext({locale:'en-US',reducedMotion:'reduce'});
+  await context.addInitScript(t=>localStorage.setItem('dbv-theme-v1',t),theme);
+  // External map services and IP lookup are not required for local layout tests.
+  await context.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
+  const page=await context.newPage();
+  let errors=[];page.on('pageerror',e=>errors.push(String(e)));
+  for(const width of [320,375,768,1280]){
+   await page.setViewportSize({width,height:900});
+   for(const url of urls){
+    errors=[];
+    await page.goto(origin+url,{waitUntil:'domcontentloaded'});
+    await page.waitForTimeout(100);
+    const status=await page.evaluate(()=>({viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,main:document.querySelectorAll('main').length, missingAlt:[...document.querySelectorAll('img:not([alt])')].length}));
+    checks++;
+    if(status.scrollWidth>status.viewport+1||status.main!==1||status.missingAlt||errors.length)failures.push({theme,width,url,status,errors:[...errors]});
+    // Two extreme viewports in both themes for automated WCAG rules.
+    if(width===320||width===1280){
+      const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+      for(const rule of result.violations)axeFindings.push({theme,width,url,rule:rule.id,impact:rule.impact,nodes:rule.nodes.map(n=>n.target)});
+    }
+   }
+  }
+  await page.setViewportSize({width:320,height:900});
+  await page.goto(origin+'index.html');
+  await page.locator('.menu').focus();await page.keyboard.press('Enter');
+  if(await page.locator('.menu').getAttribute('aria-expanded')!=='true')failures.push({theme,test:'Open mobile menu'});
+  await page.keyboard.press('Escape');
+  if(await page.locator('.menu').getAttribute('aria-expanded')!=='false'||!await page.locator('.menu').evaluate(e=>e===document.activeElement))failures.push({theme,test:'Escape closes menu and restores focus'});
+  await page.goto(origin+'photography.html');
+  const photo=page.locator('.gallery a').first();await photo.focus();await page.keyboard.press('Enter');
+  if(!await page.locator('#photo-viewer').evaluate(e=>e.open))failures.push({theme,test:'Open photo via keyboard'});
+  await page.keyboard.press('Tab');if(!await page.locator('#photo-viewer').evaluate(e=>e.contains(document.activeElement)))failures.push({theme,test:'Photo dialog focus trap'});
+  await page.keyboard.press('Escape');
+  if(await page.locator('#photo-viewer').evaluate(e=>e.open)||!await photo.evaluate(e=>e===document.activeElement))failures.push({theme,test:'Photo dialog escape and focus restore'});
+  await context.close();
+ }
+ await browser.close();
+ console.log(JSON.stringify({checks,failures,axeFindings},null,2));
+ if(failures.length||axeFindings.length)process.exitCode=1;
+})().catch(err=>{console.error(err);process.exitCode=1});
