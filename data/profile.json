@@ -315,6 +315,63 @@
           "rel": "noopener noreferrer"
         }
       ]
+    },
+    {
+      "date": "Dec 2026",
+      "dateTime": "2026-12-28",
+      "title": "Spatial COVID-19 modelling — Netherlands (guided exercise)",
+      "notes": [
+        "Geoversity · University of Twente, Faculty ITC",
+        "Geospatial for Planetary Health · Agent-based Models for Health · NetLogo 6.4.0, GIS extension. Explored a supplied spatial SEIR model of COVID-19 in the Netherlands, including age-specific transmission, municipal mobility and governmental interventions.",
+        "Experimented with outbreak timing (day 42 to 52, then restored), initial infection locations and mobility switches for work, school, visits, gatherings and events; interpreted age-specific infection, hospitalization and commuting plots.",
+        "Recorded comparison: baseline at tick 85 — 540,902 infected and 589 hospitalized; all four mobility switches off at tick 84 — 137,751 infected and 274 hospitalized. These are current simulated counts reported during the exercise, not cumulative totals. Runs are not matched at the same tick or independently replicated.",
+        "Separate run at tick 84: Age_Scenario, 14 initial infections in Tilburg, outbreak day 42, five-day infectivity, all four mobility switches on; 7,875 infected and 6 hospitalized. The model also displayed estimated daily tests (12,001) and positive tests (1,260).",
+        "The model was supplied by the course, not authored by me. Model lineage: Tjalma (2016), Herwig (2021); model references Augustijn et al. (2022, 2023). NetLogo: Wilensky (1999). Single-run educational exploration; no empirical validation or policy recommendations. Raw model, code and input data are not republished."
+      ],
+      "links": [
+        {
+          "label": "Course information",
+          "url": "https://www.geoversity.io/courses/geospatial-planetary-health/",
+          "target": "_blank",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "label": "Model reference (2022)",
+          "url": "https://ltb.itc.utwente.nl/uploads/studyarea/798/Jay_Documents/ABM/Example_ABM_Model-2021_VFGG_Sonderband_Augustijn-etal_revision_clean-tk-js_EW.pdf",
+          "target": "_blank",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "label": "Model reference (2023)",
+          "url": "https://doi.org/10.5194/agile-giss-4-19-2023",
+          "target": "_blank",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "label": "NetLogo citation",
+          "url": "https://ccl.northwestern.edu/netlogo/6.4.0/docs/faq.html",
+          "target": "_blank",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "label": "Age scenario — run screenshot",
+          "url": "assets/course-exercises/covid-age-scenario.webp",
+          "target": "_blank",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "label": "Mobility off — run screenshot",
+          "url": "assets/course-exercises/covid-mobility-off.webp",
+          "target": "_blank",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "label": "Commuting and hospitalization plots",
+          "url": "assets/course-exercises/covid-mobility-plots.webp",
+          "target": "_blank",
+          "rel": "noopener noreferrer"
+        }
+      ]
     }
   ]
 }
