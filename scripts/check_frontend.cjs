@@ -68,6 +68,36 @@ const pages=fs.readdirSync(root).filter(x=>x.endsWith('.html')).sort(),urls=[...
   if(await page.locator('#photo-viewer').evaluate(e=>e.open)||!await photo.evaluate(e=>e===document.activeElement))failures.push({theme,test:'Photo dialog escape and focus restore'});
   await context.close();
  }
+ // Test motion in a dedicated context; the main audit uses reduced motion.
+ const animated=await browser.newContext({viewport:{width:1280,height:900},reducedMotion:'no-preference',locale:'en-US'});
+ await animated.addInitScript(()=>{
+   localStorage.setItem('dbv-language-v1','en');
+   window.__sectionReveals=[];
+   const animate=Element.prototype.animate;
+   Element.prototype.animate=function(...args){
+     if(this.matches('#homepage > section'))window.__sectionReveals.push(this.id);
+     return animate.apply(this,args);
+   };
+ });
+ await animated.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
+ const motionPage=await animated.newPage();
+ await motionPage.goto(origin+'index.html',{waitUntil:'domcontentloaded'});
+ // Scroll naturally into two sections without clicking or changing their layout.
+ for(const id of ['home','approach']){
+   await motionPage.locator('#'+id).evaluate(e=>e.scrollIntoView({behavior:'instant',block:'start'}));
+   try{await motionPage.waitForFunction(id=>window.__sectionReveals.includes(id),id,{timeout:3000});}
+   catch{failures.push({test:'Section reveal on scroll',section:id});}
+ }
+ await motionPage.waitForTimeout(500);
+ await motionPage.locator('#home').evaluate(e=>e.scrollIntoView({behavior:'instant',block:'start'}));
+ await motionPage.waitForTimeout(500);
+ const count=await motionPage.evaluate(()=>window.__sectionReveals.filter(x=>x==='home').length);
+ if(count!==1)failures.push({test:'Reveal runs only once',count});
+ await motionPage.emulateMedia({reducedMotion:'reduce'});
+ await motionPage.locator('#contact').evaluate(e=>e.scrollIntoView({behavior:'instant',block:'start'}));
+ await motionPage.waitForTimeout(400);
+ if(await motionPage.evaluate(()=>window.__sectionReveals.includes('contact')))failures.push({test:'Reduced-motion change disables new reveals'});
+ await animated.close();
  await browser.close();
  console.log(JSON.stringify({checks,failures,axeFindings},null,2));
  if(failures.length||axeFindings.length)process.exitCode=1;
