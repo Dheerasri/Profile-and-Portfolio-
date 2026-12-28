@@ -68,6 +68,27 @@ const pages=fs.readdirSync(root).filter(x=>x.endsWith('.html')).sort(),urls=[...
   if(await page.locator('#photo-viewer').evaluate(e=>e.open)||!await photo.evaluate(e=>e===document.activeElement))failures.push({theme,test:'Photo dialog escape and focus restore'});
   await context.close();
  }
+ // The graph and catalogue must consume the same book data after additions.
+ const books=JSON.parse(fs.readFileSync(path.join(root,'library-data.json'),'utf8')).entries.filter(r=>r.type==='book');
+ const reading=await browser.newContext({viewport:{width:1280,height:900},locale:'en-US',reducedMotion:'reduce'});
+ await reading.addInitScript(()=>localStorage.setItem('dbv-language-v1','en'));
+ await reading.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
+ const readingPage=await reading.newPage();
+ await readingPage.goto(origin+'library.html',{waitUntil:'domcontentloaded'});
+ await readingPage.waitForFunction(count=>Number(document.getElementById('book-total')?.textContent)===count,books.length,{timeout:15000});
+ const rendered=await readingPage.locator('.record-title').allTextContents();
+ for(const book of books)if(!rendered.includes(book.title))failures.push({test:'Book appears in library',title:book.title});
+ await readingPage.goto(origin+'knowledge-graph.html',{waitUntil:'domcontentloaded'});
+ await readingPage.waitForFunction(count=>Number(document.querySelector('#graph-filters label:has(input[data-kind="book"]) small')?.textContent)===count,books.length,{timeout:20000});
+ const example=books.find(b=>b.id==='hillier-space-syntax')||books.at(-1);
+ await readingPage.locator('#graph-search').fill(example.title);
+ const result=readingPage.locator('#graph-results').getByRole('button',{name:example.title,exact:true});
+ if(await result.count()!==1)failures.push({test:'Book searchable in knowledge graph',title:example.title});
+ else{
+   await result.click();
+   if(!await readingPage.locator('#graph-details').getByRole('link',{name:'Open source',exact:false}).count())failures.push({test:'Graph book has source link',title:example.title});
+ }
+ await reading.close();
  // Test the viewport reveal separately from the reduced-motion accessibility audit.
  for(const width of [1280,375]){
    const animated=await browser.newContext({viewport:{width,height:900},reducedMotion:'no-preference',locale:'en-US'});
