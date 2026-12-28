@@ -66,3 +66,7 @@ html[data-theme=dark] .leaflet-container a{color:var(--ink)}
 /* Keep graph filter inputs independently reachable at WCAG 2.2 target size. */
 .graph-kind input[type=checkbox],.graph-check input[type=checkbox]{width:24px;height:24px;min-width:24px;min-height:24px;flex-shrink:0;}
 .graph-kind,.graph-check{min-height:24px;}
+
+/* Intrinsic dimensions reserve space but must not override existing responsive image heights. */
+:where(img[width][height]){height:auto;}
+.project img,.note .research-thumb,.archive-preview img{height:auto;}
