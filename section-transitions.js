@@ -1,49 +1,64 @@
-/* A one-time editorial reveal for each homepage section. No hidden content,
-   scroll interception, snapping, layout changes, or animation on detail pages. */
+/* Editorial entrance motion: keep the heading and section geometry stable,
+   then reveal each incoming content block as it enters the viewport. */
 (()=>{
   'use strict';
   if(!('IntersectionObserver' in window)||typeof Element.prototype.animate!=='function')return;
   const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-  const sections=[...document.querySelectorAll('#homepage > section')];
-  if(!sections.length)return;
+  const homepage=document.querySelector('#homepage');
+  if(!homepage)return;
+  const blocks=[];
+  const grouped='.practice-grid,.projects,.aboutgrid,.timeline,.relationship-grid,.researchlist';
+  for(const section of homepage.querySelectorAll(':scope > section')){
+    for(const child of section.children){
+      // Headings, filters and display controls remain stationary.
+      if(child.matches('h1,h2,.sectionhead,.filters,.view-controls,[hidden]'))continue;
+      if(section.classList.contains('run-teaser')&&child.querySelector('h2'))continue;
+      if(child.matches(grouped))blocks.push(...child.children);
+      else if(child.matches('.education-details')){
+        blocks.push(...[...child.children].filter(el=>!el.matches('h2,h3,h4')));
+      }else blocks.push(child);
+    }
+  }
   const seen=new WeakSet(),active=new Map();
   let observer;
-  function cancel(section){
-    const animation=active.get(section);
-    if(animation){active.delete(section);animation.cancel();}
+  function cancel(block){
+    const animation=active.get(block);
+    if(animation){active.delete(block);animation.cancel();}
   }
   function stop(){
     observer?.disconnect();observer=null;
-    for(const section of active.keys())cancel(section);
+    for(const block of active.keys())cancel(block);
   }
   function start(){
     if(motion.matches||observer)return;
     observer=new IntersectionObserver(entries=>{
       for(const entry of entries){
-        if(!entry.isIntersecting||entry.intersectionRatio<=0)continue;
-        const section=entry.target;
-        observer?.unobserve(section);
-        if(seen.has(section))continue;
-        seen.add(section);
-        if(motion.matches||section.closest('[hidden]')||section.contains(document.activeElement))continue;
-        // Content remains fully present, even while the subtle reveal runs.
-        const animation=section.animate(
-          [{opacity:0.91,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0px)'}],
-          {duration:380,easing:'cubic-bezier(0.22,0.61,0.36,1)'}
+        if(!entry.isIntersecting)continue;
+        const block=entry.target;
+        observer?.unobserve(block);
+        if(seen.has(block))continue;
+        seen.add(block);
+        if(motion.matches||block.closest('[hidden]')||block.contains(document.activeElement))continue;
+        // Play in normal document flow: the next row rises and brightens,
+        // while the preceding row and heading keep scrolling normally.
+        const animation=block.animate(
+          [{opacity:0.12,transform:'translateY(26px)'},{opacity:1,transform:'translateY(0px)'}],
+          {duration:620,easing:'cubic-bezier(0.2,0.65,0.3,1)'}
         );
         animation.id='portfolio-section-reveal';
-        active.set(section,animation);
-        const clear=()=>{if(active.get(section)===animation)active.delete(section);};
+        active.set(block,animation);
+        const clear=()=>{if(active.get(block)===animation)active.delete(block);};
         animation.addEventListener('finish',clear,{once:true});
         animation.addEventListener('cancel',clear,{once:true});
       }
-    },{rootMargin:'0px 0px -8% 0px',threshold:0});
-    for(const section of sections)if(!seen.has(section))observer.observe(section);
+    },{threshold:0});
+    for(const block of blocks)if(block.isConnected&&!seen.has(block))observer.observe(block);
   }
-  // Focused controls should never be moving while a visitor interacts with them.
+  // Focused controls should never be dimmed or moving while a visitor interacts.
   document.addEventListener('focusin',event=>{
-    const section=event.target.closest?.('#homepage > section');
-    if(section){seen.add(section);observer?.unobserve(section);cancel(section);}
+    for(const block of blocks)if(block.contains(event.target)){
+      seen.add(block);observer?.unobserve(block);cancel(block);
+    }
   });
   const change=()=>motion.matches?stop():start();
   if(motion.addEventListener)motion.addEventListener('change',change);
