@@ -16,12 +16,14 @@ def a(x,cls='textlink'):
  for name in ('target','rel','data-practice-filter','data-practice-view'):
   if x.get(name):attrs+=f' {name}="{esc(x[name])}"'
  return f'<a{attrs}>{esc(x["label"])}</a>'
-def credentials(items):
+def credentials(items, kind=None):
  out=[]
  for x in items:
   date=(f'<time datetime="{esc(x["dateTime"])}">{esc(x["date"])}</time>' if x.get('dateTime') else f'<span class="credential-date">{esc(x["date"])}</span>')
   notes=''.join(f'<small>{esc(n)}</small>' for n in x['notes'])
-  out.append(f'<div class="credential-item">{date}<div><strong>{esc(x["title"])}</strong>{notes}</div>{a(x["link"]) if x.get("link") else ""}</div>')
+  kind_attr=f' data-kind="{esc(kind)}"' if kind else ''
+  links=(f'<div style="display:flex;flex-direction:column;gap:8px">{"".join(a(link) for link in x["links"])}</div>' if x.get("links") else a(x["link"]) if x.get("link") else "")
+  out.append(f'<div class="credential-item"{kind_attr}>{date}<div><strong>{esc(x["title"])}</strong>{notes}</div>{links}</div>')
  return ''.join(out)
 def build():
  p=read('profile'); pro=read('projects'); dims=read('image-dimensions'); b=p['bio']
@@ -42,7 +44,7 @@ def build():
  collab=''.join(f'<article><h3>{esc(x["title"])}</h3><p>{esc(x["description"])}</p>{a(x["link"])}</article>' for x in p['collaborators'])
  work=''.join(f'<article class="project"><a href="{valid_url(x["url"])}" style="display:block;width:100%">{img(x["image"])}</a><div class="meta">{esc(x["meta"])}</div><h3>{a({"url":x["url"],"label":x["title"]},None)}</h3><p>{esc(x["description"])}</p><div style="display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:auto">{"".join(a(l) for l in x["links"])}</div></article>' for x in p['professionalWork'])
  initiatives=''.join(f'<div class="aboutgrid"><div><h3 style="font-size:clamp(28px,4vw,48px);margin-bottom:14px">{esc(x["title"])}</h3><div class="meta">{esc(x["meta"])}</div></div><div><p>{esc(x["description"])}</p><div style="display:flex;flex-wrap:wrap;gap:14px 26px;margin-top:22px">{"".join(a(l) for l in x["links"])}</div></div></div>' for x in p['initiatives'])
- values={'NAME':esc(p['name']),'GREETING':esc(b['greeting']),'HEADLINE':'<br>'.join(esc(x) for x in b['headline']),'DISCIPLINE':esc(b['discipline']),'INTRO':esc(b['intro']),'LOCATIONS':esc(' / '.join(b['locations'])),'ABOUT':''.join(f'<p>{esc(x)}</p>' for x in b['about']),'SKILLS':''.join(f'<div>{esc(x)}</div>' for x in p['skills']),'PRACTICE':practice,'EXPERIENCE':timeline,'EDUCATION':credentials(p['education']),'REGISTRATION':credentials([p['registration']]),'COURSES':credentials(p['courses']),'COURSE_SOURCE':a(p['courseSource'],None),'COLLABORATORS':collab,'PROFESSIONAL_WORK':work,'INITIATIVES':initiatives,'SOCIAL_LINKS':''.join(a(x) for x in p['socialLinks']),'PROJECTS_JSON':js_json(pro),'DIMENSIONS_JSON':js_json(dims)}
+ values={'NAME':esc(p['name']),'GREETING':esc(b['greeting']),'HEADLINE':'<br>'.join(esc(x) for x in b['headline']),'DISCIPLINE':esc(b['discipline']),'INTRO':esc(b['intro']),'LOCATIONS':esc(' / '.join(b['locations'])),'ABOUT':''.join(f'<p>{esc(x)}</p>' for x in b['about']),'SKILLS':''.join(f'<div>{esc(x)}</div>' for x in p['skills']),'PRACTICE':practice,'EXPERIENCE':timeline,'EDUCATION':credentials(p['education']),'REGISTRATION':credentials([p['registration']]),'COURSES':credentials(p['courses']),'COURSE_SOURCE':a(p['courseSource'],None),'COURSE_EXERCISES':('<h4>Guided course exercises</h4>'+credentials(p.get('courseExercises',[]),'course-exercise') if p.get('courseExercises') else ''),'COLLABORATORS':collab,'PROFESSIONAL_WORK':work,'INITIATIVES':initiatives,'SOCIAL_LINKS':''.join(a(x) for x in p['socialLinks']),'PROJECTS_JSON':js_json(pro),'DIMENSIONS_JSON':js_json(dims)}
  template=(ROOT/'templates/index.tmpl').read_text(encoding='utf-8')
  return re.sub(r'\{\{([A-Z_]+)\}\}',lambda m:values[m[1]],template)
 if __name__=='__main__':

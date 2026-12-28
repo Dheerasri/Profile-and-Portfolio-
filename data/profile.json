@@ -288,5 +288,33 @@
     "url": "https://www.linkedin.com/in/dheerasri-bv-a9a87a355",
     "target": "_blank",
     "rel": "noopener noreferrer"
-  }
+  },
+  "courseExercises": [
+    {
+      "date": "Dec 2026",
+      "dateTime": "2026-12",
+      "title": "Air Pollution Patterns — NO₂ (guided exercise)",
+      "notes": [
+        "Geoversity · University of Twente, Faculty ITC",
+        "Geospatial for Planetary Health · Sentinel-5P/TROPOMI · 2019–2023 monthly tropospheric NO₂ observations (0.1°). Data described by Goldberg et al. (2021).",
+        "Explored multi-year mean maps, regional subsets, comparisons of nine cities (including Bengaluru and Enschede), and time-series decomposition using course-provided Python code.",
+        "Guided coursework using course-provided code; exploratory outputs, not independently validated research findings or a certification.",
+        "Notebook access may require Google sign-in or permission."
+      ],
+      "links": [
+        {
+          "label": "Open Colab notebook",
+          "url": "https://colab.research.google.com/drive/16yEfY-YHAProMc5u__53t9kMK1wp8d5J?usp=sharing",
+          "target": "_blank",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "label": "Course information",
+          "url": "https://www.geoversity.io/courses/geospatial-planetary-health/",
+          "target": "_blank",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    }
+  ]
 }
