@@ -25,6 +25,19 @@ const pages=fs.readdirSync(root).filter(x=>x.endsWith('.html')).sort(),urls=[...
     const status=await page.evaluate(()=>({viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,main:document.querySelectorAll('main').length, missingAlt:[...document.querySelectorAll('img:not([alt])')].length}));
     checks++;
     if(status.scrollWidth>status.viewport+1||status.main!==1||status.missingAlt||errors.length)failures.push({theme,width,url,status,errors:[...errors]});
+    if(url==='index.html'){
+      for(const view of ['gallery','list']){
+        await page.locator('[data-view="'+view+'"]').click();
+        const cards=await page.locator('#project-list .project').evaluateAll(elements=>elements.map(card=>{
+          const thumb=card.querySelector(':scope > .hero-crop,:scope > img');
+          if(!thumb)return null;
+          const box=thumb.getBoundingClientRect(),ratio=getComputedStyle(thumb).aspectRatio.split('/').map(Number);
+          return {project:card.getAttribute('href'),w:box.width,h:box.height,expected:ratio.length===2?ratio[0]/ratio[1]:null};
+        }).filter(Boolean));
+        for(const card of cards){if(!card.expected||card.w<=0||Math.abs(card.h-card.w/card.expected)>3)failures.push({theme,width,url,view,test:'Project thumbnail aspect ratio',card});}
+      }
+      await page.locator('[data-view="gallery"]').click();
+    }
     // Two extreme viewports in both themes for automated WCAG rules.
     if(width===320||width===1280){
       const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
