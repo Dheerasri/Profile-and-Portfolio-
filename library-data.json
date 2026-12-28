@@ -864,6 +864,360 @@
       "origin": "supplied",
       "read": false,
       "readDate": ""
+    },
+    {
+      "id": "ambedkar-annihilation-caste",
+      "type": "book",
+      "title": "Annihilation of Caste",
+      "authors": "B. R. Ambedkar",
+      "year": 1936,
+      "venue": "Dr. Ambedkar Foundation · Writings and Speeches, Vol. 1 · Free government edition",
+      "category": "Society & culture",
+      "keywords": [
+        "Caste",
+        "Social reform",
+        "Indian society",
+        "Social justice"
+      ],
+      "url": "https://www.drambedkarwritings.gov.in/upload/uploadfiles/files/Volume_01.pdf",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "dubois-souls-black-folk",
+      "type": "book",
+      "title": "The Souls of Black Folk",
+      "authors": "W. E. B. Du Bois",
+      "year": 1903,
+      "venue": "Project Gutenberg · Public-domain edition",
+      "category": "Society & culture",
+      "keywords": [
+        "Race",
+        "Identity",
+        "African American history",
+        "Social inequality"
+      ],
+      "url": "https://www.gutenberg.org/ebooks/408",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "raj-plantation-crisis",
+      "type": "book",
+      "title": "Plantation Crisis: Ruptures of Dalit Life in the Indian Tea Belt",
+      "authors": "Jayaseelan Raj",
+      "year": 2022,
+      "venue": "UCL Press · Open access PDF",
+      "category": "Society & culture",
+      "keywords": [
+        "Caste",
+        "Labour",
+        "Political economy",
+        "Kerala",
+        "Plantations",
+        "Social inequality"
+      ],
+      "url": "https://uclpress.co.uk/book/plantation-crisis/",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "galton-fake-gods-false-history",
+      "type": "book",
+      "title": "Fake Gods and False History: Being Indian in a Contested Mumbai Neighbourhood",
+      "authors": "Jonathan Galton",
+      "year": 2023,
+      "venue": "UCL Press · Open access PDF",
+      "category": "Society & culture",
+      "keywords": [
+        "Caste",
+        "Identity",
+        "Mumbai",
+        "Urban redevelopment",
+        "Historical narratives"
+      ],
+      "url": "https://uclpress.co.uk/book/fake-gods-and-false-history/",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "venkatraman-social-media-south-india",
+      "type": "book",
+      "title": "Social Media in South India",
+      "authors": "Shriram Venkatraman",
+      "year": 2017,
+      "venue": "UCL Press · Open access PDF",
+      "category": "Society & culture",
+      "keywords": [
+        "Digital anthropology",
+        "Tamil Nadu",
+        "Caste",
+        "Gender",
+        "Technology"
+      ],
+      "url": "https://uclpress.co.uk/book/social-media-in-south-india/",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "wollstonecraft-rights-woman",
+      "type": "book",
+      "title": "A Vindication of the Rights of Woman",
+      "authors": "Mary Wollstonecraft",
+      "year": 1792,
+      "venue": "Project Gutenberg · Public-domain edition",
+      "category": "Society & culture",
+      "keywords": [
+        "Gender equality",
+        "Education",
+        "Political philosophy",
+        "Social reform"
+      ],
+      "url": "https://www.gutenberg.org/ebooks/3420",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "miller-world-social-media",
+      "type": "book",
+      "title": "How the World Changed Social Media",
+      "authors": "Daniel Miller, Elisabetta Costa, Nell Haynes, Tom McDonald, Razvan Nicolescu, Jolynna Sinanan, Juliano Spyer, Shriram Venkatraman and Xinyuan Wang",
+      "year": 2016,
+      "venue": "UCL Press · Open access PDF",
+      "category": "Society & culture",
+      "keywords": [
+        "Digital anthropology",
+        "Social media",
+        "Cross-cultural research",
+        "Globalisation"
+      ],
+      "url": "https://uclpress.co.uk/book/how-the-world-changed-social-media/",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "brown-cultural-anthropology",
+      "type": "book",
+      "title": "Perspectives: An Open Invitation to Cultural Anthropology (2nd edition)",
+      "authors": "Nina Brown, Thomas McIlwraith and Laura Tubelle de González (eds.)",
+      "year": 2020,
+      "venue": "American Anthropological Association · Open Textbook Library · Open textbook",
+      "category": "Society & culture",
+      "keywords": [
+        "Anthropology",
+        "Culture",
+        "Fieldwork",
+        "Globalisation",
+        "Political systems"
+      ],
+      "url": "https://open.umn.edu/opentextbooks/textbooks/perspectives-an-open-invitation-to-cultural-anthropology",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "hillier-space-syntax",
+      "type": "book",
+      "title": "Space Syntax: Selected Papers by Bill Hillier",
+      "authors": "Bill Hillier; Laura Vaughan, John Peponis and Ruth Dalton (eds.)",
+      "year": 2025,
+      "venue": "UCL Press · Open access PDF",
+      "category": "Urban planning & spatial systems",
+      "keywords": [
+        "Space syntax",
+        "Spatial configuration",
+        "Urban morphology",
+        "Architecture",
+        "Movement networks",
+        "Social behaviour"
+      ],
+      "url": "https://uclpress.co.uk/book/space-syntax/",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "vis-cities-boundaries",
+      "type": "book",
+      "title": "Cities Made of Boundaries: Mapping Social Life in Urban Form",
+      "authors": "Benjamin N. Vis",
+      "year": 2018,
+      "venue": "UCL Press · Open access PDF",
+      "category": "Urban planning & spatial systems",
+      "keywords": [
+        "Urban morphology",
+        "GIS",
+        "Spatial analysis",
+        "Built environment",
+        "Social theory"
+      ],
+      "url": "https://uclpress.co.uk/book/cities-made-of-boundaries/",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "goh-just-urban-design",
+      "type": "book",
+      "title": "Just Urban Design: The Struggle for a Public City",
+      "authors": "Kian Goh, Anastasia Loukaitou-Sideris and Vinit Mukhija (eds.)",
+      "year": 2022,
+      "venue": "MIT Press · Open access",
+      "category": "Urban planning & spatial systems",
+      "keywords": [
+        "Urban design",
+        "Spatial justice",
+        "Public space",
+        "Social equity"
+      ],
+      "url": "https://mitpress.mit.edu/9780262544276/just-urban-design/",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "carmona-urban-design-governance",
+      "type": "book",
+      "title": "Urban Design Governance: Soft Powers and the European Experience",
+      "authors": "Matthew Carmona, João Bento and Tommaso Gabrieli",
+      "year": 2023,
+      "venue": "UCL Press · Open access PDF",
+      "category": "Urban planning & spatial systems",
+      "keywords": [
+        "Urban governance",
+        "Urban design",
+        "Financial mechanisms",
+        "Europe",
+        "Planning policy"
+      ],
+      "url": "https://uclpress.co.uk/book/urban-design-governance/",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "psarra-venice-variations",
+      "type": "book",
+      "title": "The Venice Variations: Tracing the Architectural Imagination",
+      "authors": "Sophia Psarra",
+      "year": 2018,
+      "venue": "UCL Press · Open access PDF",
+      "category": "Architecture & design",
+      "keywords": [
+        "Urban form",
+        "Architecture",
+        "Venice",
+        "Complex systems",
+        "Spatial configuration"
+      ],
+      "url": "https://uclpress.co.uk/book/the-venice-variations/",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "vaughan-suburban-urbanities",
+      "type": "book",
+      "title": "Suburban Urbanities: Suburbs and the Life of the High Street",
+      "authors": "Laura Vaughan (ed.)",
+      "year": 2015,
+      "venue": "UCL Press · Open access PDF",
+      "category": "Urban planning & spatial systems",
+      "keywords": [
+        "Space syntax",
+        "Suburbs",
+        "High streets",
+        "Urban morphology",
+        "Economic geography"
+      ],
+      "url": "https://uclpress.co.uk/book/suburban-urbanities/",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "bishop-design-london",
+      "type": "book",
+      "title": "Design for London: Experiments in Urban Thinking",
+      "authors": "Peter Bishop and Lesley Williams (eds.)",
+      "year": 2020,
+      "venue": "UCL Press · Open access PDF",
+      "category": "Urban planning & spatial systems",
+      "keywords": [
+        "Strategic planning",
+        "Urban design",
+        "London",
+        "Public space",
+        "Regeneration"
+      ],
+      "url": "https://uclpress.co.uk/book/design-for-london/",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "davoine-dwelling-future",
+      "type": "book",
+      "title": "Dwelling on the Future: Architecture of the Seaside, Middle England and the Metropolis",
+      "authors": "Pierre d’Avoine",
+      "year": 2020,
+      "venue": "UCL Press · Open access PDF",
+      "category": "Architecture & design",
+      "keywords": [
+        "Housing",
+        "Architecture",
+        "Settlement design",
+        "Social inequality"
+      ],
+      "url": "https://uclpress.co.uk/book/dwelling-on-the-future/",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "ruskin-seven-lamps",
+      "type": "book",
+      "title": "The Seven Lamps of Architecture",
+      "authors": "John Ruskin",
+      "year": 1849,
+      "venue": "Project Gutenberg · Public-domain edition",
+      "category": "Architecture & design",
+      "keywords": [
+        "Architectural theory",
+        "Craftsmanship",
+        "Architectural ethics",
+        "Heritage"
+      ],
+      "url": "https://www.gutenberg.org/ebooks/35898",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "vitruvius-ten-books",
+      "type": "book",
+      "title": "The Ten Books on Architecture",
+      "authors": "Vitruvius; Morris Hicky Morgan (trans.)",
+      "year": 1914,
+      "venue": "Project Gutenberg · 1914 English translation of the ancient treatise",
+      "category": "Architecture & design",
+      "keywords": [
+        "Architectural theory",
+        "Classical architecture",
+        "Engineering",
+        "City planning"
+      ],
+      "url": "https://www.gutenberg.org/ebooks/20239",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
     }
   ]
 }
