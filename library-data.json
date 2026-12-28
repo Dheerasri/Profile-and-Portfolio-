@@ -845,6 +845,25 @@
       "origin": "supplied",
       "read": true,
       "readDate": ""
+    },
+    {
+      "id": "shakur-assata-autobiography",
+      "type": "book",
+      "title": "Assata: An Autobiography",
+      "authors": "Assata Shakur (forewords by Angela Y. Davis and Lennox S. Hinds)",
+      "year": 1987,
+      "venue": "Lawrence Hill Books · edition with 2001 foreword · ISBN 9781556520747",
+      "category": "Society & culture",
+      "keywords": [
+        "Autobiography",
+        "African American history",
+        "Race and society",
+        "Political activism"
+      ],
+      "url": "https://www.chicagoreviewpress.com/assata-products-9781556520747.php",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
     }
   ]
 }
