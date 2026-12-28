@@ -288,5 +288,31 @@
     "url": "https://www.linkedin.com/in/dheerasri-bv-a9a87a355",
     "target": "_blank",
     "rel": "noopener noreferrer"
-  }
+  },
+  "courseExercises": [
+    {
+      "date": "Dec 2026",
+      "dateTime": "2026-12",
+      "title": "Geospatial for Planetary Health — guided exercise",
+      "notes": [
+        "Geoversity · University of Twente, Faculty ITC",
+        "Guided online course exercise using Python code supplied by the course. Not an independently developed coding project or a certification.",
+        "Notebook access may require Google sign-in or permission."
+      ],
+      "links": [
+        {
+          "label": "Open Colab notebook",
+          "url": "https://colab.research.google.com/drive/16yEfY-YHAProMc5u__53t9kMK1wp8d5J#scrollTo=b15fafc9-501a-4053-b2a3-981e57b1041c",
+          "target": "_blank",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "label": "Course information",
+          "url": "https://www.geoversity.io/courses/geospatial-planetary-health/",
+          "target": "_blank",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    }
+  ]
 }
