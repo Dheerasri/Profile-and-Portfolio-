@@ -34,7 +34,7 @@
       ],
       "url": "https://doi.org/10.4230/LIPIcs.GISCIENCE.2018.15",
       "origin": "supplied",
-      "read": false,
+      "read": true,
       "readDate": ""
     },
     {
@@ -804,6 +804,46 @@
       "url": "https://doi.org/10.1029/2020EF001665",
       "origin": "supplied",
       "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "ogc-geospatial-standards",
+      "type": "reference",
+      "title": "OGC Standards",
+      "authors": "Open Geospatial Consortium",
+      "year": null,
+      "venue": "OGC · Official standards catalogue",
+      "category": "GIS & remote sensing",
+      "keywords": [
+        "Geospatial interoperability",
+        "Open standards",
+        "WMS",
+        "WFS",
+        "GeoPackage"
+      ],
+      "url": "https://www.ogc.org/standards/",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "ilyushchenko-translate-betray",
+      "type": "reference",
+      "title": "To translate is to betray: On the Inevitable Betrayals of Geospatial Data",
+      "authors": "Simon Ilyushchenko",
+      "year": 2026,
+      "venue": "Substack · Simon Ilyushchenko (work)",
+      "category": "GIS & remote sensing",
+      "keywords": [
+        "Geospatial data",
+        "Data interpretation",
+        "Uncertainty",
+        "Remote sensing",
+        "Data representation"
+      ],
+      "url": "https://exopixelist.substack.com/p/to-translate-is-to-betray",
+      "origin": "supplied",
+      "read": true,
       "readDate": ""
     }
   ]
