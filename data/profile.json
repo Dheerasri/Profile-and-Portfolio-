@@ -150,7 +150,13 @@
         "University of California, Davis",
         "Credential ID WZM3FBPFZPCT"
       ],
-      "dateTime": "2024-07"
+      "dateTime": "2024-07",
+      "link": {
+        "label": "Course information · Coursera",
+        "url": "https://www.coursera.org/learn/research-proposal-initiating-research",
+        "target": "_blank",
+        "rel": "noopener noreferrer"
+      }
     },
     {
       "date": "Nov 2022",
@@ -159,7 +165,13 @@
         "École Polytechnique Fédérale de Lausanne (EPFL)",
         "Credential ID 8X686PLZFZRL"
       ],
-      "dateTime": "2022-11"
+      "dateTime": "2022-11",
+      "link": {
+        "label": "Course information · Coursera",
+        "url": "https://www.coursera.org/learn/smart-cities",
+        "target": "_blank",
+        "rel": "noopener noreferrer"
+      }
     }
   ],
   "collaborators": [
