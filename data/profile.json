@@ -372,6 +372,63 @@
           "rel": "noopener noreferrer"
         }
       ]
+    },
+    {
+      "date": "Dec 2026",
+      "dateTime": "2026-12-29",
+      "title": "Species distribution modelling — tsetse flies (guided exercise)",
+      "notes": [
+        "Geoversity · University of Twente, Faculty ITC",
+        "Geospatial for Planetary Health · Species Distribution Modelling for Planetary Health · MaxEnt 3.4.4. Modelled environmental suitability for the tsetse fly Glossina pallidipes using course-supplied presence observations and 14 environmental predictors, including land cover, land surface temperature, NDVI and MNDWI.",
+        "The run used 123 training presence records and 10,123 presence/background points in total. Training AUC: 0.8285; regularized training gain: 0.6734. Examined predicted suitability, ROC and omission curves, environmental predictor contributions and jackknife diagnostics.",
+        "Woodlands had the largest estimated contribution (55.0%) and permutation importance (42.3%); grasslands and croplands each contributed approximately 12.5%. These are model-specific measures of variable importance, not causal effects.",
+        "Guided coursework using supplied inputs and MaxEnt software; not independent research. Training AUC is not held-out validation; the suitability map is not a map of observed abundance or disease risk. Only selected run outputs are shared; raw inputs and model files are not republished.",
+        "Method: Phillips, Anderson & Schapire (2006), Ecological Modelling 190, 231–259. Software: Phillips, Dudík & Schapire, MaxEnt 3.4.4."
+      ],
+      "links": [
+        {
+          "label": "Course information",
+          "url": "https://www.geoversity.io/courses/geospatial-planetary-health/",
+          "target": "_blank",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "label": "MaxEnt software and references",
+          "url": "https://biodiversityinformatics.amnh.org/open_source/maxent/",
+          "target": "_blank",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "label": "Original method — Phillips et al. (2006)",
+          "url": "https://doi.org/10.1016/j.ecolmodel.2005.03.026",
+          "target": "_blank",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "label": "Predicted suitability map",
+          "url": "assets/course-exercises/maxent-tsetse-suitability.webp",
+          "target": "_blank",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "label": "Training ROC curve",
+          "url": "assets/course-exercises/maxent-tsetse-roc.webp",
+          "target": "_blank",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "label": "Omission and predicted area",
+          "url": "assets/course-exercises/maxent-tsetse-omission.webp",
+          "target": "_blank",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "label": "Jackknife — variable importance",
+          "url": "assets/course-exercises/maxent-tsetse-jacknife.webp",
+          "target": "_blank",
+          "rel": "noopener noreferrer"
+        }
+      ]
     }
   ]
 }
