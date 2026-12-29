@@ -1218,6 +1218,47 @@
       "origin": "supplied",
       "read": false,
       "readDate": ""
+    },
+    {
+      "id": "dou-development-resilience-abm",
+      "type": "paper",
+      "title": "Pathways out of poverty through the lens of development resilience: an agent-based simulation",
+      "authors": "Yue Dou, Peter J. Deadman, Marta Berbés-Blázquez, Nathan D. Vogt and Oriana Almeida",
+      "year": 2020,
+      "venue": "Ecology and Society, 25(4), Article 3",
+      "category": "Environment & climate",
+      "keywords": [
+        "Agent-based modelling",
+        "Development resilience",
+        "Smallholder livelihoods",
+        "Poverty dynamics",
+        "Coupled human–natural systems"
+      ],
+      "url": "https://doi.org/10.5751/ES-11842-250403",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
+    },
+    {
+      "id": "dou-telecoupled-land-use-abm",
+      "type": "paper",
+      "title": "Land-Use Changes in Distant Places: Implementation of a Telecoupled Agent-Based Model",
+      "authors": "Yue Dou, Guolin Yao, Anna Herzberger, Ramon Felipe Bicudo da Silva, Qian Song, Ciara Hovis, Mateus Batistella, Emilio Moran, Wenbin Wu and Jianguo Liu",
+      "year": 2020,
+      "venue": "Journal of Artificial Societies and Social Simulation, 23(1), Article 11",
+      "category": "Urban planning & spatial systems",
+      "keywords": [
+        "Agent-based modelling",
+        "Telecoupling",
+        "Land-use change",
+        "Agricultural trade",
+        "Coupled human–natural systems",
+        "ODD+D protocol"
+      ],
+      "url": "https://jasss.soc.surrey.ac.uk/23/1/11.html",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
     }
   ]
 }
