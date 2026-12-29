@@ -1259,6 +1259,27 @@
       "origin": "supplied",
       "read": false,
       "readDate": ""
+    },
+    {
+      "id": "sehgal-bangalore-flooding-perceptions",
+      "type": "paper",
+      "title": "Mapping the Perceptions of Bangaloreans towards Flooding and the Influence of Architectural Design on Public Utilities",
+      "authors": "Devyani Sehgal",
+      "year": 2025,
+      "venue": "SSRG International Journal of Humanities and Social Science, 12(3), 49–64",
+      "category": "Urban planning & spatial systems",
+      "keywords": [
+        "Urban flooding",
+        "Architectural design",
+        "Public utilities",
+        "Urban planning",
+        "Citizen perception",
+        "Bengaluru"
+      ],
+      "url": "https://doi.org/10.14445/23942703/IJHSS-V12I3P108",
+      "origin": "supplied",
+      "read": false,
+      "readDate": ""
     }
   ]
 }
