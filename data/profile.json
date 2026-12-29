@@ -129,6 +129,21 @@
   },
   "courses": [
     {
+      "date": "Dec 2026",
+      "title": "Geospatial for Planetary Health",
+      "notes": [
+        "Geoversity · University of Twente, Faculty ITC",
+        "Completed online course · No certificate issued"
+      ],
+      "dateTime": "2026-12-29",
+      "link": {
+        "label": "Course information",
+        "url": "https://www.geoversity.io/courses/geospatial-planetary-health/",
+        "target": "_blank",
+        "rel": "noopener noreferrer"
+      }
+    },
+    {
       "date": "Jul 2024",
       "title": "Research Proposal: Initiating Research",
       "notes": [
