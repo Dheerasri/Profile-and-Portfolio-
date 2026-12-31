@@ -31,7 +31,7 @@ const pages=fs.readdirSync(root).filter(x=>x.endsWith('.html')).sort(),urls=[...
         const i=e.querySelector('img'),cue=e.querySelector('.koko-scroll').getBoundingClientRect(),box=e.getBoundingClientRect(),bubble=e.querySelector('.koko-thought').getBoundingClientRect();
         return {height:box.height,vh:innerHeight,top:scrollY,cueInside:cue.bottom<=box.bottom+1,bubbleInside:bubble.left>=0&&bubble.right<=innerWidth+1,source:i.currentSrc,loaded:i.naturalWidth};
       });
-      if(welcome.height<welcome.vh-1||welcome.top>1||!welcome.cueInside||!welcome.bubbleInside||!welcome.source.endsWith('koko-still.webp')||welcome.loaded!==352)failures.push({theme,width,url,test:'Welcome full-screen, responsive and reduced-motion image',welcome});
+      if(welcome.height<welcome.vh-1||welcome.top>1||!welcome.cueInside||!welcome.bubbleInside||!welcome.source.endsWith('koko-portrait-still.webp')||welcome.loaded!==352)failures.push({theme,width,url,test:'Welcome full-screen, responsive and reduced-motion image',welcome});
       await page.locator('.koko-scroll').focus();await page.keyboard.press('Enter');await page.waitForTimeout(100);
       if(!page.url().endsWith('#home')||await page.evaluate(()=>scrollY)<welcome.vh-150)failures.push({theme,width,url,test:'Keyboard scroll down to existing homepage'});
       for(const view of ['gallery','list']){
@@ -105,6 +105,8 @@ const pages=fs.readdirSync(root).filter(x=>x.endsWith('.html')).sort(),urls=[...
    await animated.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
    const motionPage=await animated.newPage();
    await motionPage.goto(origin+'index.html',{waitUntil:'domcontentloaded'});
+   const dog=await motionPage.locator('.koko-dog img').evaluate(async e=>{await e.decode();return {source:e.currentSrc,w:e.naturalWidth,h:e.naturalHeight};});
+   if(!dog.source.endsWith('koko-portrait-still.webp')||dog.w!==352||dog.h!==352)failures.push({test:'Still Koko portrait selected and decoded in normal motion mode',width,dog});
    const selectors=['#home .practice-intro','#approach .practice-grid > :first-child','#project-list > :first-child','#project-list > :last-child'];
    for(const selector of selectors){
      await motionPage.locator(selector).evaluate(e=>e.scrollIntoView({behavior:'instant',block:'start'}));
